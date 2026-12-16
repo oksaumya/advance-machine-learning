@@ -1,0 +1,5 @@
+# Ignore everything except the published notes
+*
+!index.html
+!practice.html
+!.gitignore

@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AML End-Sem Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--muted:#5b6470;--line:#e4e1d9;--accent:#2457c5;--side:#f3f1ec;
+--fbg:#eef4ff;--fbd:#3b6fd8;--ebg:#effaf1;--ebd:#2e9a4c;--tbg:#fff7e6;--tbd:#e0a019;--kbg:#f5effe;--kbd:#8a4fd6;
+--dbg:#fdf0f0;--dbd:#cf4b4b;--sbg:#eaf7f7;--sbd:#1f9a9a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg)}
+#side{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 14px 40px;z-index:20}
+#side .brand{font-weight:700;font-size:18px;margin:0 6px 4px}
+#side .sub2{font-size:13px;color:var(--muted);margin:0 6px 12px}
+#side a{display:flex;gap:8px;align-items:baseline;padding:5px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+#side a:hover{background:#e7e3da}
+#side a.active{background:var(--accent);color:#fff}
+#side a .n{flex:0 0 24px;font-weight:700;color:var(--muted);font-size:13px}
+#side a.active .n{color:#dfe7ff}
+#side .swap{display:block;margin:4px 6px 14px;padding:9px 10px;background:var(--accent);color:#fff;border-radius:8px;text-align:center;font-weight:600}
+#side .swap:hover{background:#1b46a3}
+#side hr{border:0;border-top:1px solid var(--line);margin:10px 4px}
+main{margin-left:290px;padding:28px 34px 80px}
+.wrap{max-width:900px;margin:0 auto}
+header.hero{background:linear-gradient(135deg,#2457c5,#3f7be0);color:#fff;border-radius:14px;padding:24px 28px;margin-bottom:26px}
+header.hero h1{margin:0 0 6px;font-size:28px}
+header.hero p{margin:4px 0;opacity:.95}
+header.hero a{color:#fff;font-weight:700}
+.howto{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.howto span{background:rgba(255,255,255,.18);padding:3px 10px;border-radius:20px;font-size:14px}
+section.topic,section.ptopic,section.extra{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 28px;margin:0 0 28px}
+section h2{font-size:24px;line-height:1.3;margin:0 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+section h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;font-size:18px}
+section h2.sub{font-size:19px;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:4px;margin:26px 0 10px;display:block}
+h3{font-size:18px;margin:22px 0 8px;color:#16365f}
+p.oneline{background:#f4f7fd;border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:0 0 14px}
+.box{border-left:5px solid;border-radius:8px;padding:12px 16px;margin:14px 0;overflow-x:auto}
+.box.formula{background:var(--fbg);border-color:var(--fbd)}
+.box.example{background:var(--ebg);border-color:var(--ebd)}
+.box.trap{background:var(--tbg);border-color:var(--tbd)}
+.box.key{background:var(--kbg);border-color:var(--kbd)}
+.box.deriv{background:var(--dbg);border-color:var(--dbd)}
+.box.summary{background:var(--sbg);border-color:var(--sbd)}
+.box.formula::before{content:"📐 Formula";}
+.box.example::before{content:"✏️ Worked example";}
+.box.trap::before{content:"⚠️ Exam trap";}
+.box.key::before{content:"🔑 Key idea";}
+.box.deriv::before{content:"🧮 Derivation";}
+.box.summary::before{content:"📝 Quick summary";}
+.box::before{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.box > b:first-child{display:inline}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15.5px;display:block;overflow-x:auto}
+table tbody{display:table;width:100%}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f1efe9}
+tr:nth-child(even) td{background:#fcfbf8}
+.box table td{background:rgba(255,255,255,.65)}
+ul,ol{padding-left:24px}
+li{margin:3px 0}
+code{background:#f0eee8;padding:1px 6px;border-radius:5px;font-size:.92em}
+details.opt{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin:12px 0;background:#fcfbf8}
+details.opt summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+/* practice */
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;background:#fff}
+.q .qt{margin:6px 0}
+.q .qt ol{margin:6px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:20px;color:#fff;text-transform:uppercase}
+.tag.mcq{background:#2457c5}.tag.tf{background:#7b48c9}.tag.match{background:#0f8a8a}
+.tag.short{background:#5d6b7a}.tag.num{background:#2e8f45}.tag.der{background:#c63e3e}
+.q details{margin-top:6px}
+.q details summary{cursor:pointer;color:var(--accent);font-weight:600;user-select:none}
+.q details[open] summary{margin-bottom:6px}
+.ans{background:#f2f8f3;border-left:4px solid #2e9a4c;padding:10px 14px;border-radius:6px}
+a.tonotes{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:3px 10px;border-radius:20px;margin-left:auto}
+a.tonotes:hover{background:var(--accent);color:#fff}
+.toolbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar button{font:inherit;font-size:15px;padding:7px 14px;border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;font-weight:600}
+.toolbar button:hover{background:var(--accent);color:#fff}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+/* formula sheet */
+.fs td:first-child{width:28%;font-weight:600}
+.fs td.grp{background:#e8eefb;font-weight:700;color:#16365f}
+.fs a{color:var(--accent);text-decoration:none}
+ul.check{list-style:none;padding-left:4px}
+ul.check li{padding:6px 0;border-bottom:1px dashed var(--line)}
+ul.check li::before{content:"☐ ";font-size:18px;color:var(--accent)}
+ul.check a{color:var(--accent);font-weight:600;text-decoration:none}
+#menu{display:none}
+@media (max-width:900px){
+ #side{transform:translateX(-100%);transition:transform .25s;box-shadow:2px 0 14px rgba(0,0,0,.15)}
+ #side.open{transform:none}
+ main{margin-left:0;padding:62px 12px 60px}
+ section.topic,section.ptopic,section.extra{padding:16px 15px}
+ #menu{display:block;position:fixed;top:10px;left:10px;z-index:30;font-size:16px;padding:8px 13px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+ .toolbar{top:0;padding-left:62px}
+}
+@media print{
+ #side,#menu,.toolbar{display:none!important}
+ main{margin:0;padding:0}
+ body{font-size:12pt;background:#fff}
+ section.topic,section.ptopic,section.extra{border:0;padding:0;page-break-before:always}
+ header.hero{background:#fff;color:#000;border:1px solid #999}
+ header.hero a{color:#000}
+ .box,table,.q{page-break-inside:avoid}
+ details > *{display:block}
+}
+</style>
+</head>
+<body>
+<nav id="side"><div class="brand">AML End-Sem</div><div class="sub2">Notes · 21 topics</div>
+<a class="swap" href="practice.html">📝 Practice Questions →</a>
+<a href="#t1"><span class="n">1</span><span>ML Project Lifecycle – Part 1</span></a>
+<a href="#t2"><span class="n">2</span><span>ML Project Lifecycle – Part 2</span></a>
+<a href="#t3"><span class="n">3</span><span>Simple Linear Regression using OLS</span></a>
+<a href="#t4"><span class="n">4</span><span>Multiple Linear Regression using OLS</span></a>
+<a href="#t5"><span class="n">5</span><span>Batch Gradient Descent</span></a>
+<a href="#t6"><span class="n">6</span><span>Stochastic &amp; Mini-Batch Gradient Descent</span></a>
+<a href="#t7"><span class="n">7</span><span>Evaluation Metrics (Regression &amp; Classification)</span></a>
+<a href="#t8"><span class="n">8</span><span>Polynomial Regression &amp; Assumptions of Linear Regression</span></a>
+<a href="#t9"><span class="n">9</span><span>Bias, Variance &amp; the Trade-off</span></a>
+<a href="#t10"><span class="n">10</span><span>Feature Selection</span></a>
+<a href="#t11"><span class="n">11</span><span>Principal Component Analysis (PCA)</span></a>
+<a href="#t12"><span class="n">12</span><span>Regularization (Ridge L2 &amp; Lasso L1)</span></a>
+<a href="#t13"><span class="n">13</span><span>Time Series Analysis</span></a>
+<a href="#t14"><span class="n">14</span><span>Maximum Likelihood Estimation &amp; Logistic Regression</span></a>
+<a href="#t15"><span class="n">15</span><span>Gradient Descent on Logistic Regression &amp; Multiclass Classification</span></a>
+<a href="#t16"><span class="n">16</span><span>Decision Trees – CART Algorithm</span></a>
+<a href="#t17"><span class="n">17</span><span>Decision Trees – ID3 Algorithm &amp; Pruning</span></a>
+<a href="#t18"><span class="n">18</span><span>Ensemble Techniques – Voting, Stacking, Bagging, Random Forest, Extra Trees</span></a>
+<a href="#t19"><span class="n">19</span><span>Boosting – Gradient Boosting</span></a>
+<a href="#t20"><span class="n">20</span><span>K-Means &amp; K-Means++ Clustering</span></a>
+<a href="#t21"><span class="n">21</span><span>DBSCAN &amp; Introduction to GMM</span></a>
+<hr>
+<a href="#formulas"><span class="n">★</span><span>Formula Sheet</span></a>
+<a href="#derivs"><span class="n">★</span><span>Derivations Checklist</span></a>
+</nav><button id="menu" aria-label="Open topics">☰ Topics</button>
+<main><div class="wrap">
+<header class="hero"><h1>Advanced Machine Learning: End-Sem Notes</h1>
+<p>Simple, exam-focused notes for all 21 syllabus topics, built from the lecture worksheets.</p>
+<p>👉 Practise with answers: <a href="practice.html">Practice Questions (practice.html)</a></p>
+<div class="howto"><span>📐 Formula</span><span>✏️ Worked example</span><span>⚠️ Exam trap</span><span>🔑 Key idea</span><span>🧮 Derivation</span></div>
+<p style="font-size:14px;margin-top:10px">Exam pattern: MCQ (20 of 25 ×2) · T/F (5 of 7) · Match (2 of 3 ×5) · Very short (5 of 7 ×3) · Numericals (3 of 5 ×5) · Derivations (2 of 3 ×5). Calculators allowed, no coding.</p></header><section class="topic" id="t1">
+<h2><span class="num">1</span>ML Project Lifecycle – Part 1</h2>
+<p class="oneline"><b>In one line:</b> Before writing any model, you must (1) define the problem, (2) collect data, (3) explore it (EDA), and (4) clean it (preprocessing).</p>
+
+<h3>Phase 1 – Define the problem (the 5-step blueprint)</h3>
+<table>
+<tr><th>Step</th><th>What you do</th><th>Example</th></tr>
+<tr><td>1. Understand the problem</td><td>Find the exact pain point</td><td>Users cancelling subscription = <i>churn</i></td></tr>
+<tr><td>2. Set quantifiable goals</td><td>Make it a number</td><td>"Reduce churn by 10% in 2 quarters"</td></tr>
+<tr><td>3. Assess ML feasibility</td><td>Do we even need ML? Do we have data?</td><td>If a simple SQL query solves it → skip ML</td></tr>
+<tr><td>4. Identify constraints</td><td>Budget, speed (latency), privacy laws (GDPR)</td><td>Must predict in &lt;10 ms on a phone</td></tr>
+<tr><td>5. Stakeholder alignment</td><td>Everyone agrees on what "success" means</td><td>PMs, devs, execs sign off</td></tr>
+</table>
+<div class="box key"><b>Remember:</b> A badly defined problem wastes more time than a bad algorithm. "Make it better" cannot be optimised; the algorithm needs a number to minimise.<br>
+<b>Vague:</b> "Improve our store." → <b>Rigorous:</b> "Using past clicks and purchases, predict which users will stop shopping within 3 months."</div>
+<div class="box trap"><b>Exam point:</b> Data exists but the law (e.g. GDPR) forbids using it → this problem shows up in <b>Step 4: Identify Constraints</b>.</div>
+
+<h3>Phase 2 – Data collection</h3>
+<p><b>5 data sources:</b> internal databases (SQL), public repositories (Kaggle, UCI), APIs (weather, stock prices), web scraping, manual labelling (e.g. doctors labelling X-rays).</p>
+<table>
+<tr><th>Data structure</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Structured</td><td>Neat rows &amp; columns</td><td>SQL table of orders</td></tr>
+<tr><td>Unstructured</td><td>No table format</td><td>Images, audio, video, free text reviews</td></tr>
+<tr><td>Semi-structured</td><td>Has tags/keys but no fixed schema</td><td>JSON, XML, IoT logs</td></tr>
+<tr><td>Time-series</td><td>Indexed by time</td><td>Daily stock price, hourly temperature</td></tr>
+</table>
+<table>
+<tr><th>Feature type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Categorical – Nominal</td><td>Labels, <b>no order</b></td><td>Colour, City, Blood group, PIN code</td></tr>
+<tr><td>Categorical – Ordinal</td><td>Labels <b>with rank</b></td><td>HS &lt; Bachelor &lt; Master &lt; PhD; 1–5 star rating</td></tr>
+<tr><td>Numerical – Discrete</td><td>Countable integers</td><td>No. of rooms</td></tr>
+<tr><td>Numerical – Continuous</td><td>Any decimal value</td><td>Income, temperature, weight</td></tr>
+</table>
+<div class="box trap"><b>More data is NOT always better.</b> If 40% of scraped reviews are bot spam, quality suffers. <b>Garbage In = Garbage Out.</b></div>
+
+<h3>Phase 3 – Exploratory Data Analysis (EDA)</h3>
+<p>EDA = "examine the patient before treatment". Look at data <b>before</b> preprocessing or modelling.</p>
+<p><b>EDA checklist (7):</b> structure (rows, columns, types) · missing values · outliers · duplicates · distributions (normal vs skewed) · relationships (correlation) · class imbalance.</p>
+<ul>
+<li><b>Univariate</b> (1 variable): histogram, box plot</li>
+<li><b>Bivariate</b> (2 variables): scatter plot, correlation heatmap</li>
+<li><b>Multivariate</b> (many variables): heatmap, pair plot</li>
+</ul>
+<table>
+<tr><th>Chart</th><th>Use for</th></tr>
+<tr><td>Histogram</td><td>Distribution / skewness (e.g. Age)</td></tr>
+<tr><td>Box plot</td><td>Outliers, spread (Q1, Q3, IQR)</td></tr>
+<tr><td>Bar chart</td><td>Comparing categories (e.g. Gender vs spending)</td></tr>
+<tr><td>Scatter plot</td><td>Two numeric variables (Income vs Spending)</td></tr>
+<tr><td>Correlation heatmap</td><td>Correlations between many features (+1, 0, −1)</td></tr>
+</table>
+<div class="box trap"><b>Class imbalance trap:</b> 95% class A, 5% class B. A model that always says "A" gets 95% accuracy but <b>0% recall for B</b>, so it is useless. Use precision, recall or F1 instead of accuracy.</div>
+
+<h3>Phase 4 – Data preprocessing</h3>
+<p>Goal: turn messy data into a clean <b>numerical matrix</b>.</p>
+<p><b>Step 1 – Missing values</b></p>
+<ul>
+<li><b>Deletion</b>: drop rows (if &lt;1–2% missing) or drop the column (if &gt;80% empty). Risk: loses information.</li>
+<li><b>Imputation</b>: fill with <b>mean/median</b> (numbers) or <b>mode</b> (categories). Risk: may create artificial patterns.</li>
+</ul>
+<p><b>Step 2 – Inconsistent data:</b> mixed units (kg/lbs → one unit), typos ('Californa' → regex / Levenshtein matching), duplicates (remove), inconsistent labels (Yes/Y/True/1 → one label).</p>
+
+<p><b>Step 3 – Feature scaling</b> (needed for distance-based models like KNN/SVM and for gradient descent, otherwise the big-valued feature dominates)</p>
+<div class="box formula">
+<table>
+<tr><th>Scaler</th><th>Formula</th><th>Range</th><th>Use when</th></tr>
+<tr><td>Min-Max (Normalisation)</td><td>$\dfrac{X-X_{min}}{X_{max}-X_{min}}$</td><td>[0, 1]</td><td>Bounded data, no outliers (image pixels 0–255)</td></tr>
+<tr><td>Z-score (Standardisation)</td><td>$Z=\dfrac{X-\mu}{\sigma}$</td><td>mean 0, std 1</td><td>Data roughly normal (Gaussian)</td></tr>
+<tr><td>Max-Abs</td><td>$\dfrac{X}{\max|X|}$</td><td>[−1, 1]</td><td>Sparse data (many zeros); keeps zeros &amp; sign</td></tr>
+<tr><td>Robust</td><td>$\dfrac{X-\text{Median}}{Q_3-Q_1}$</td><td>—</td><td>Heavy outliers you can't remove</td></tr>
+</table>
+</div>
+<div class="box key"><b>Min-Max is sensitive to outliers:</b> one huge value makes $(X_{max}-X_{min})$ huge, so all normal values get squashed near 0. <b>Robust</b> uses median and IQR, so outliers don't break it.</div>
+<div class="box example"><b>Worked example</b><br>
+<b>Min-Max</b>, X = [10,20,30,40,50]: for 30 → (30−10)/(50−10) = <b>0.5</b>; 10 → 0; 50 → 1.<br>
+<b>Z-score</b>, X = [2,4,6,8,10]: μ = 6, σ = √8 = 2.83 (population std). For 2 → (2−6)/2.83 = <b>−1.41</b>; 10 → +1.41.<br>
+<b>Robust</b>, X = [100,150,200,250,50000]: median = 200, Q1 = median[100,150] = 125, Q3 = median[250,50000] = 25125, IQR = 25000. For 100 → (100−200)/25000 = −0.004; 50000 → 1.992.</div>
+
+<p><b>Step 4 – Categorical encoding</b> (Red=0, Green=1, Blue=2 wrongly tells the model Blue &gt; Green &gt; Red)</p>
+<table>
+<tr><th>Encoding</th><th>How</th><th>Use for</th><th>Danger</th></tr>
+<tr><td>Label</td><td>One integer per category</td><td>Binary target (spam 1/0), tree models</td><td>Fake order for KNN/SVM</td></tr>
+<tr><td>Ordinal</td><td>Integers following the natural rank</td><td>Ranked categories (Low&lt;Med&lt;High)</td><td>Wrong if no real order</td></tr>
+<tr><td>One-Hot</td><td>N binary columns (1 = present)</td><td>Nominal with <b>few</b> categories</td><td>Too many columns (curse of dimensionality)</td></tr>
+<tr><td>Binary</td><td>Integer → binary digits, about $\log_2 N$ columns</td><td>Nominal with <b>many</b> categories</td><td>—</td></tr>
+</table>
+<div class="box example"><b>Example:</b> 3 colours → One-Hot needs 3 columns, Binary needs 2. 1000 categories → One-Hot = 1000 cols, Binary ≈ 10 cols. 500 cities → Binary ≈ 9 cols.<br>
+[Cat, Dog, Fish, Bird] = 1,2,3,4 → 01, 10, 11, 100.</div>
+<div class="box trap"><b>Why is Label encoding OK for a Decision Tree but not KNN?</b> KNN computes distances, so fake numeric gaps mislead it. A tree only asks threshold questions (x ≤ 1?), so magnitude doesn't matter.</div>
+<div class="box summary"><b>Quick rule:</b> Ordinal → ranked categories · One-Hot → few unordered · Binary → many unordered · Label → trees or binary target.</div>
+</section>
+
+<section class="topic" id="t2">
+<h2><span class="num">2</span>ML Project Lifecycle – Part 2</h2>
+<p class="oneline"><b>In one line:</b> Phases 5–11: split the data → engineer features → set a baseline → select, tune &amp; train → evaluate on the test set → deploy → monitor &amp; retrain.</p>
+
+<h3>Parameters vs Hyperparameters</h3>
+<table>
+<tr><th></th><th>Parameter</th><th>Hyperparameter</th></tr>
+<tr><td>Set by</td><td>The model itself (learned)</td><td>The engineer (manually)</td></tr>
+<tr><td>When</td><td>During training</td><td>Before training</td></tr>
+<tr><td>Examples</td><td>Weights $w_1,w_2$, intercept $w_0$, bias term</td><td>learning_rate, max_depth, n_estimators</td></tr>
+</table>
+<p><b>Hyperparameter tuning</b> = try different settings, check the score on the <b>validation</b> set, and keep the best.</p>
+
+<h3>Phase 5 – Data splitting ("the golden barrier")</h3>
+<ul>
+<li><b>Train (~70%)</b> → learn parameters</li>
+<li><b>Validation (~15%)</b> → tune hyperparameters</li>
+<li><b>Test (~15%)</b> → final unbiased grade; locked until the very end</li>
+</ul>
+<div class="box trap"><b>Data leakage:</b> Split <b>BEFORE</b> any feature engineering, scaling or imputation. Example: computing the mean salary from ALL rows and then imputing the training set = leakage (test info enters training). Peeking at the test set during development also invalidates the evaluation.<br><b>Rule: split FIRST, engineer SECOND.</b></div>
+
+<h3>Phase 6 – Feature engineering</h3>
+<ul>
+<li><b>Feature creation</b>
+ <ul><li><i>Domain knowledge:</i> temperature 41°C → Cold / Warm / Hot buckets.</li>
+ <li><i>Combining features (interaction):</i> Area = Length × Width; Water index = Rainfall × Soil moisture.</li></ul></li>
+<li><b>Feature selection</b>
+ <ul><li><i>Filter methods:</i> screen with statistics before training (drop features with correlation ≈ 0 to target).</li>
+ <li><i>Embedded methods:</i> selection happens during training (Random Forest feature importance).</li></ul></li>
+</ul>
+<div class="box key">Good features + simple model beats bad features + complex model.</div>
+
+<h3>Phase 7 – Baseline</h3>
+<p>The simplest possible model, such as the historical average (regression) or the majority class (classification). It sets the <b>performance floor</b>. If a complex model can't clearly beat it, or the gain isn't worth the cost (80% → 81% for ₹20 lakh more), don't use it.</p>
+
+<h3>Phase 8 – Modelling loop (Select → Tune → Train)</h3>
+<p><b>Model selection trade-offs:</b> interpretability vs accuracy, training time, scalability. In high-risk areas (hospital), an <b>explainable</b> 85% model is often preferred over a 92% black box.</p>
+<table>
+<tr><th>Task</th><th>Goal</th><th>Algorithms</th></tr>
+<tr><td>Regression</td><td>Continuous value</td><td>Linear Regression, RF Regressor</td></tr>
+<tr><td>Classification</td><td>Discrete label</td><td>Logistic Regression, SVM, Decision Tree</td></tr>
+<tr><td>Clustering</td><td>Find groups without labels</td><td>K-Means, DBSCAN</td></tr>
+</table>
+<div class="box formula"><b>Loss function (MSE):</b> $$MSE=\frac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2$$ We square so negative and positive errors don't cancel. Goal: make MSE as small as possible.</div>
+<p><b>Training loop (order matters, often asked):</b></p>
+<ol><li>Initialise random parameters</li><li>Forward pass (predict $\hat y$)</li><li>Compute loss (MSE)</li><li>Backward pass (gradient descent, update weights)</li><li>Convergence check: loss flat? stop; else repeat from 2</li></ol>
+<p>Gradient descent analogy: walking downhill in fog. Altitude = loss, your position = the weights. Near the bottom the slope → 0, so steps become tiny (convergence).</p>
+
+<h3>Phase 9 – Offline evaluation (on the test set)</h3>
+<table>
+<tr><th>Metric</th><th>Best for</th></tr>
+<tr><td>MAE</td><td>Easy to explain ("off by 5.2 units on average"); all errors treated equally</td></tr>
+<tr><td>RMSE</td><td>When <b>large errors are catastrophic</b> (squares punish big errors)</td></tr>
+<tr><td>R²</td><td>"How much better than guessing the average?" (0.85 → explains 85% of variance)</td></tr>
+</table>
+<p>Always translate metrics into <b>business value</b> (e.g. lower RMSE → fewer crop failures → money saved).</p>
+
+<h3>Phase 10 – Deployment</h3>
+<ul>
+<li><b>Serialise</b> the model (.pkl pickle file).</li>
+<li><b>Pathways:</b> Web API (Flask/FastAPI) · Cloud (AWS SageMaker, Google AI Platform, Azure) · Edge (phone/IoT).</li>
+<li><b>Batch predictions</b>: run periodically on large data (weekly recommendations, once-per-season yield). <b>Real-time inference</b>: instant, per request (fraud check at checkout).</li>
+</ul>
+
+<h3>Phase 11 – Post-deployment</h3>
+<ul>
+<li><b>Model drift</b>: accuracy drops because the real world changed (e.g. a pandemic changes airline travel, a drought changes weather).</li>
+<li><b>Monitoring</b> tools: Prometheus, MLflow.</li>
+<li><b>Periodic retraining</b>: on a fixed schedule (monthly). <b>Triggered retraining</b>: when accuracy falls below a threshold (92% → 78% → retrain).</li>
+</ul>
+<div class="box summary"><b>Full macro loop:</b> Define → Collect → Prepare → Split → Feature-engineer → Baseline → Select/Tune/Train → Evaluate → Deploy → Monitor &amp; Retrain (loop back).</div>
+</section>
+
+<section class="topic" id="t3">
+<h2><span class="num">3</span>Simple Linear Regression using OLS</h2>
+<p class="oneline"><b>In one line:</b> Fit the straight line $\hat y = mx + c$ that makes the <b>sum of squared errors</b> as small as possible. OLS gives exact formulas for $m$ and $c$.</p>
+
+<h3>The setup</h3>
+<p>Example: predict a student's internship stipend $y$ from their CGPA $x$. We know the right answers for past students, so this is <b>supervised learning</b>.</p>
+<ul>
+<li>$\hat y$ = predicted value, $x$ = input, $m$ = slope (tilt), $c$ = intercept (value at $x=0$).</li>
+<li>$m$ and $c$ are the <b>learnable parameters</b>. Changing them gives infinitely many lines, so we need a mathematical rule to choose the best one.</li>
+<li>With 2 inputs, $\hat y = m_1x_1 + m_2x_2 + c$ is a <b>plane</b> in 3D (3 parameters), not a line.</li>
+</ul>
+
+<h3>Residual (error)</h3>
+<div class="box formula">$$e_i = y_i - \hat y_i = y_i - (mx_i + c)$$ It is the <b>vertical</b> gap between a point and the line. We measure vertically because $x$ is fixed and we only predict $y$.</div>
+
+<h3>Choosing the loss: three attempts</h3>
+<table>
+<tr><th>Attempt</th><th>Formula</th><th>Problem / Property</th></tr>
+<tr><td>1. Signed error</td><td>$\sum e_i$</td><td>✗ <b>Cancellation</b>: +10, +5, +4, −10, −3, −6 sum to 0, yet the model isn't perfect</td></tr>
+<tr><td>2. Absolute error</td><td>$\sum |e_i|$</td><td>No cancellation and <b>robust to outliers</b> (linear penalty). But it is <b>not differentiable at $e=0$</b> (sharp V corner), its minimum can be a flat region (not unique), and it blocks the clean OLS calculus</td></tr>
+<tr><td>3. Squared error ✓</td><td>$\sum e_i^2$</td><td>Non-negative, <b>smooth / differentiable everywhere</b>, convex bowl. Punishes big errors <b>quadratically</b>, so it is <b>sensitive to outliers</b></td></tr>
+</table>
+<div class="box example">Error 1 → |e| = 1, e² = 1 · Error 2 → 2 vs 4 · Error 10 → 10 vs <b>100</b>. A 10× bigger error gets a 100× bigger penalty, so outliers pull the OLS line <b>towards</b> them.</div>
+
+<h3>Closed-form vs iterative</h3>
+<ul><li><b>Closed-form:</b> a direct formula gives the exact answer (OLS).</li><li><b>Iterative:</b> start with a guess and improve step by step (Gradient Descent).</li></ul>
+<p>The loss $E(m,c)=\sum (y_i-mx_i-c)^2$ is a <b>convex bowl</b> over $(m, c)$. At the bottom both slopes are zero: $\partial E/\partial c = 0,\ \partial E/\partial m = 0$. Because the bowl is convex, this point is the <b>global minimum</b>.</p>
+
+<div class="box deriv"><b>DERIVATION – OLS formulas for c and m</b> (very important)
+<p><b>Start:</b> $E(m,c)=\sum_{i=1}^{n}(y_i-mx_i-c)^2$</p>
+<p><b>(A) Intercept c.</b> Differentiate with respect to $c$ (chain rule; derivative of $-c$ is $-1$):
+$$\frac{\partial E}{\partial c} = -2\sum_{i=1}^{n}(y_i-mx_i-c)=0$$
+Divide by −2 and split the sum. Note $\sum_{i=1}^n c = nc$ (c is added n times):
+$$\sum y_i - m\sum x_i - nc = 0 \;\Rightarrow\; c=\frac{1}{n}\sum y_i - m\frac1n\sum x_i$$
+$$\boxed{c=\bar y - m\bar x}\quad\text{(Eq. 1)}$$
+So the OLS line always passes through the point $(\bar x,\bar y)$.</p>
+<p><b>(B) Slope m.</b> Put Eq. 1 into $E$:
+$$E(m)=\sum\big(y_i-mx_i-\bar y+m\bar x\big)^2=\sum\big((y_i-\bar y)-m(x_i-\bar x)\big)^2$$
+Let $a_i = x_i-\bar x$ and $b_i=y_i-\bar y$. Then $E(m)=\sum (b_i - m a_i)^2$.
+$$\frac{dE}{dm}=\sum 2(b_i-ma_i)(-a_i) = -2\sum a_i(b_i-ma_i)=0$$
+$$\sum a_ib_i - m\sum a_i^2 = 0 \;\Rightarrow\; m=\frac{\sum a_ib_i}{\sum a_i^2}$$
+$$\boxed{m=\frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}}\quad\text{(Eq. 2)}$$</p>
+<p><b>Why substitute c first?</b> It turns the loss into a function of the single unknown $m$.</p>
+</div>
+<div class="box key"><b>Meaning:</b> the numerator measures how x and y move together (covariance); the denominator measures how x varies by itself (variance of x). If every $x_i$ is the same, the denominator is 0 and the slope is <b>undefined</b>.</div>
+<p><b>OLS steps (in order):</b> assume $\hat y=mx+c$ → compute residuals → square them → add them up to get $E(m,c)$ → set the partial derivatives to 0 → get the formulas → compute $m$ first, then $c$.</p>
+
+<div class="box example"><b>Worked example</b>: Study hours (x) vs Quiz score (y): (1,25), (3,40), (5,55), (7,65), (9,80)
+<table>
+<tr><th>x</th><th>y</th><th>$x-\bar x$</th><th>$y-\bar y$</th><th>product</th><th>$(x-\bar x)^2$</th></tr>
+<tr><td>1</td><td>25</td><td>−4</td><td>−28</td><td>112</td><td>16</td></tr>
+<tr><td>3</td><td>40</td><td>−2</td><td>−13</td><td>26</td><td>4</td></tr>
+<tr><td>5</td><td>55</td><td>0</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>7</td><td>65</td><td>2</td><td>12</td><td>24</td><td>4</td></tr>
+<tr><td>9</td><td>80</td><td>4</td><td>27</td><td>108</td><td>16</td></tr>
+<tr><td colspan="4"><b>Sum</b></td><td><b>270</b></td><td><b>40</b></td></tr>
+</table>
+$\bar x = 5,\ \bar y = 53$ → $m = 270/40 = \mathbf{6.75}$ → $c = 53 - 6.75\times5 = \mathbf{19.25}$<br>
+Model: $\hat y = 6.75x + 19.25$. For x = 6: $\hat y = 59.75$. Check: at $x=\bar x = 5$, $\hat y = 53 = \bar y$ ✓</div>
+
+<div class="box trap"><b>Exam traps (True/False):</b>
+<ul>
+<li>The OLS line passes through <b>every</b> point → False. It passes through $(\bar x,\bar y)$ → True.</li>
+<li>Total signed error = 0 means a perfect model → False.</li>
+<li>Squared error is more robust to outliers than absolute error → False.</li>
+<li>Squared error penalises an error of 10 exactly 10× more than an error of 1 → False (100×).</li>
+<li>$|x|$ is differentiable at 0 → False.</li>
+<li>OLS is an iterative method → False (closed-form).</li>
+<li>The error surface of SLR is convex → True.</li>
+<li>The intercept depends only on the mean of y → False ($c=\bar y - m\bar x$).</li>
+<li>Common mistake: writing $\sum c = c$ (correct: $nc$).</li>
+</ul></div>
+</section>
+
+<section class="topic" id="t4">
+<h2><span class="num">4</span>Multiple Linear Regression using OLS</h2>
+<p class="oneline"><b>In one line:</b> Same idea as SLR (minimise squared error), but with many features. Matrices make it one line: $\beta^* = (X^\top X)^{-1}X^\top y$.</p>
+
+<h3>The model</h3>
+<p>$\hat y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \dots + \beta_mx_m$, which is a <b>hyperplane</b> in m dimensions. $m$ = number of features, $n$ = number of rows. Total parameters = $m+1$ (including the intercept).</p>
+<p>Every row uses the <b>same</b> $\beta$'s; only the feature values change. Adding a new feature changes <b>all</b> the coefficients (they are fitted jointly). Predicting for a new student needs no retraining.</p>
+
+<h3>Matrix form</h3>
+<div class="box formula">
+$$\hat{\mathbf y}=X\beta,\qquad X=\begin{bmatrix}1&x_{11}&\cdots&x_{1m}\\ 1&x_{21}&\cdots&x_{2m}\\ \vdots&&&\vdots\\ 1&x_{n1}&\cdots&x_{nm}\end{bmatrix},\quad \beta=\begin{bmatrix}\beta_0\\ \beta_1\\ \vdots\\ \beta_m\end{bmatrix}$$
+<ul><li>$X$ (design matrix): $n\times(m+1)$. The <b>first column of 1s</b> carries the intercept $\beta_0$.</li>
+<li>$\beta$: $(m+1)\times 1$; $\hat y$: $n\times 1$.</li>
+<li>Residual vector $e = y - X\beta$. Loss $L = e^\top e = \sum e_i^2$ (a dot product gives the sum of squares).</li></ul></div>
+
+<div class="box deriv"><b>DERIVATION – Normal equation</b> (very important)
+<p><b>Step 1 – Loss:</b> $L(\beta) = (y - X\beta)^\top (y - X\beta)$</p>
+<p><b>Step 2 – Expand:</b> using $(y-X\beta)^\top = y^\top - \beta^\top X^\top$,
+$$L = y^\top y - y^\top X\beta - \beta^\top X^\top y + \beta^\top X^\top X\beta$$
+The two middle terms are scalars ($1\times1$), and a scalar equals its own transpose, so $y^\top X\beta = \beta^\top X^\top y$:
+$$L(\beta) = y^\top y - 2y^\top X\beta + \beta^\top X^\top X \beta\quad\text{(Eq. 1)}$$
+The three terms are: constant, linear in β, quadratic in β. $L$ is convex, so at the minimum the gradient $\partial L/\partial\beta = 0$.</p>
+<p><b>Step 3 – Three identities:</b></p>
+<table>
+<tr><th>Identity</th><th>Rule</th><th>Applied to our loss</th></tr>
+<tr><td>1. Constant</td><td>$\dfrac{\partial c}{\partial\beta}=0$</td><td>$\dfrac{\partial (y^\top y)}{\partial \beta}=0$</td></tr>
+<tr><td>2. Linear form</td><td>$\dfrac{\partial (a^\top\beta)}{\partial\beta}=a$</td><td>$\dfrac{\partial(-2y^\top X\beta)}{\partial\beta}=-2X^\top y$</td></tr>
+<tr><td>3. Quadratic form (A symmetric)</td><td>$\dfrac{\partial(\beta^\top A\beta)}{\partial\beta}=2A\beta$</td><td>$\dfrac{\partial(\beta^\top X^\top X\beta)}{\partial\beta}=2X^\top X\beta$</td></tr>
+</table>
+<p>$X^\top X$ is symmetric because $(X^\top X)^\top = X^\top X$. Identity 3 is the matrix version of $\frac{d}{dx}(ax^2)=2ax$.</p>
+<p><b>Step 4 – Set the gradient to zero:</b>
+$$\frac{\partial L}{\partial\beta} = 0 - 2X^\top y + 2X^\top X\beta = 0$$
+$$\boxed{X^\top X\beta = X^\top y}\ \text{(Normal Equation)}\quad\Rightarrow\quad \boxed{\beta^*=(X^\top X)^{-1}X^\top y}$$</p>
+</div>
+<div class="box example"><b>Proof of identity 3 (2×2):</b> $A=\begin{bmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{bmatrix}$ gives $\beta^\top A\beta = a_{11}\beta_1^2+2a_{12}\beta_1\beta_2+a_{22}\beta_2^2$.<br>
+$\partial/\partial\beta_1 = 2a_{11}\beta_1+2a_{12}\beta_2$ and $\partial/\partial\beta_2 = 2a_{12}\beta_1+2a_{22}\beta_2$. Stacked, this is $2A\beta$ ✓</div>
+
+<h3>When does the formula fail?</h3>
+<ul>
+<li><b>Needs $(X^\top X)^{-1}$ to exist</b>, which means the columns of X must be <b>linearly independent</b>. If one column is a combination of others (e.g. feature3 = temp + humidity), then $\det(X^\top X)=0$ and the matrix is singular. This is <b>(perfect) multicollinearity</b>.</li>
+<li><b>Too slow for many features:</b> $X^\top X$ is $(m+1)\times(m+1)$, and inverting a $k\times k$ matrix costs <b>$O(k^3)$</b>. Gauss–Jordan elimination uses 3 nested loops: k pivots × k rows × 2k elements = $2k^3$. With m = 10,000 that is $10^{12}$ operations; with m = 100,000 it is $10^{15}$ ops ≈ 11.6 days at $10^9$ ops/s. Use <b>gradient descent</b> instead.</li>
+</ul>
+
+<div class="box example"><b>Worked example</b>: A: x=(1,0), y=2 · B: x=(0,1), y=3 · C: x=(1,1), y=6
+<p>$X=\begin{bmatrix}1&1&0\\1&0&1\\1&1&1\end{bmatrix},\ y=\begin{bmatrix}2\\3\\6\end{bmatrix}$ → $X^\top X=\begin{bmatrix}3&2&2\\2&2&1\\2&1&2\end{bmatrix}$, $X^\top y=\begin{bmatrix}11\\8\\9\end{bmatrix}$</p>
+<p>$\det = 3(4-1)-2(4-2)+2(2-4)=9-4-4=1$, so it is invertible. $(X^\top X)^{-1}=\begin{bmatrix}3&-2&-2\\-2&2&1\\-2&1&2\end{bmatrix}$</p>
+<p>$\beta^* = (X^\top X)^{-1}X^\top y = (33-16-18,\ -22+16+9,\ -22+8+18) = (-1,\ 3,\ 4)$</p>
+<p>Model: $\hat y = -1 + 3x_1 + 4x_2$. Check: A → 2 ✓, B → 3 ✓, C → 6 ✓ (3 points with 3 parameters gives a perfect fit).</p></div>
+
+<table>
+<tr><th>Aspect</th><th>SLR</th><th>MLR</th></tr>
+<tr><td>Model</td><td>$\hat y = mx+c$</td><td>$\hat y = X\beta$</td></tr>
+<tr><td>Loss</td><td>$\sum(y_i-mx_i-c)^2$</td><td>$(y-X\beta)^\top(y-X\beta)$</td></tr>
+<tr><td>Solution</td><td>formulas for m, c</td><td>$(X^\top X)^{-1}X^\top y$</td></tr>
+<tr><td>Geometry</td><td>Line</td><td>Hyperplane</td></tr>
+<tr><td>Condition</td><td>$\sum(x_i-\bar x)^2\ne0$</td><td>$\det(X^\top X)\ne0$</td></tr>
+</table>
+
+<div class="box trap"><b>Exam traps:</b>
+<ul>
+<li>200 rows and 5 features → $X^\top X$ is <b>6×6</b> (count the 1s column!).</li>
+<li>SLR is a special case of MLR with m = 1 → True.</li>
+<li>OLS minimises the sum of <i>absolute</i> residuals → False (squared).</li>
+<li>Multicollinearity = features <i>slightly</i> correlated → False (strong or exact linear dependence).</li>
+<li>Adding features <i>always reduces</i> training error → False (it never increases, but may stay the same).</li>
+<li>GD and OLS give different optimal β → False (same convex loss, same optimum).</li>
+<li>Doubling a column of X → still valid; that coefficient halves and predictions stay the same.</li>
+<li>If $n \le m+1$ → perfect fit possible, but that is NOT always good (overfitting).</li>
+</ul></div>
+</section>
+
+<section class="topic" id="t5">
+<h2><span class="num">5</span>Batch Gradient Descent</h2>
+<p class="oneline"><b>In one line:</b> Instead of inverting a matrix, start at θ = 0 and repeatedly step <b>downhill</b> (opposite to the gradient), using the <b>whole dataset</b> for every step.</p>
+
+<h3>Why not just OLS?</h3>
+<ol><li><b>Cost:</b> inverting $(m+1)\times(m+1)$ costs $O(m^3)$, which is impossible with millions of features.</li>
+<li><b>Invertibility:</b> fails if $X^\top X$ is singular (duplicate or linearly dependent features, e.g. Price_Cents = 100 × Price_USD).</li></ol>
+<p>GD needs <b>no inverse</b>. It even runs on collinear data (the coefficients just aren't unique).</p>
+<p>Rule of thumb: few features (e.g. 3) → OLS is fine (the number of <i>features</i> sets the inverse size, not the number of rows). Many features (50,000) → GD.</p>
+
+<h3>Gradient = direction of steepest increase</h3>
+<ul><li>$f'(x)&gt;0$ → the function goes up as x grows; $f'(x)&lt;0$ → it goes down.</li>
+<li>Gradient $\nabla f = [\partial f/\partial\theta_0,\ \dots,\ \partial f/\partial\theta_m]^\top$ points <b>uphill</b>, so <b>−∇f points downhill</b>.</li>
+<li>For a convex bowl (MSE), following −∇L reaches the same <b>global minimum</b> from any start, provided α is suitable.</li></ul>
+
+<div class="box formula"><b>Update rule</b>
+$$\theta_{new} = \theta_{old} - \alpha\,\nabla L(\theta_{old})\qquad\text{(coordinate form: }\theta_j := \theta_j - \alpha\,\tfrac{\partial L}{\partial\theta_j})$$
+<ul><li>α = <b>learning rate</b> (a hyperparameter, step size).</li><li>The minus sign is there because the gradient points uphill.</li>
+<li><b>Simultaneous update:</b> compute ALL partial derivatives using the <i>old</i> θ, then update all parameters together. Don't use the new θ₀ when computing θ₁'s derivative.</li>
+<li><b>Initialisation:</b> θ = 0 for convex losses (linear/logistic regression); random for neural nets.</li></ul></div>
+
+<div class="box deriv"><b>DERIVATION – BGD gradient for MSE</b> (here $m$ = number of training examples)
+<p>$$L(\theta)=\frac1m (X\theta-y)^\top(X\theta-y) = \frac1m\left[y^\top y - 2y^\top X\theta + \theta^\top X^\top X\theta\right]$$</p>
+<p>Use the three identities from Topic 4:
+$$\nabla L = \frac1m\left[0 - 2X^\top y + 2X^\top X\theta\right] = \frac{2}{m}X^\top(X\theta - y)$$</p>
+<p>$$\boxed{\theta := \theta - \alpha\,\frac{2}{m}\,X^\top(X\theta-y)}$$</p>
+<p>If the loss is defined as $\frac{1}{2m}\|X\theta-y\|^2$, the factor 2 disappears: $\nabla L = \frac1m X^\top(X\theta-y)$.</p>
+<p><b>Why "Batch"?</b> The gradient uses the <b>full</b> X and y, so every example contributes to every update.</p></div>
+
+<div class="box example"><b>Worked example (one epoch)</b>: Hours, Attendance → Score: (2,60,35), (4,80,55), (6,90,70); θ = 0, α = 0.0001, m = 3
+<p>$X=\begin{bmatrix}1&2&60\\1&4&80\\1&6&90\end{bmatrix}$, $\hat y = X\theta = [0,0,0]$, residual $X\theta - y = [-35,-55,-70]$</p>
+<p>$X^\top(X\theta-y) = [-35-55-70,\ \ -70-220-420,\ \ -2100-4400-6300] = [-160,\ -710,\ -12800]$</p>
+<p>$\nabla L = \frac23[\dots] = [-106.67,\ -473.33,\ -8533.33]$</p>
+<p>$\theta_{new} = 0 - 0.0001\times\nabla L = [\mathbf{0.011,\ 0.047,\ 0.853}]$</p>
+<p>Epoch 2 predictions: 51.285, 68.439, 77.063 → residuals 16.285, 13.439, 7.063.</p>
+<p><b>Notice:</b> θ₂ (attendance, values 60–90) moved far more than θ₁ (hours, 2–6). Big-valued features dominate the gradient, so <b>scale the features</b> (standardise or normalise) before GD.</p></div>
+
+<h3>Epochs &amp; the training loop</h3>
+<p>In BGD, <b>1 epoch = 1 full pass over the data = 1 update</b>. So 100 epochs = 100 updates, each using the full dataset.</p>
+<p>Loop: initialise θ = 0 → predict $X\theta$ → residuals → gradient → update → repeat until converged or out of epochs.</p>
+
+<h3>Learning rate α</h3>
+<table>
+<tr><th>α</th><th>What happens</th></tr>
+<tr><td>Too small</td><td>Loss decreases, but very slowly</td></tr>
+<tr><td>Too large</td><td>Overshoots the minimum → loss oscillates or <b>diverges</b></td></tr>
+<tr><td>Just right</td><td>Fast drop at first, then flattens near the minimum</td></tr>
+</table>
+<p><b>Tuning α:</b> try values on a log scale (0.1, 0.01, 0.001). Start each from θ = 0 with the same number of epochs. Compute the <b>validation loss</b> $L_{val}=\frac{1}{m_{val}}\sum(y_i-\hat y_i)^2$, reject runs that diverge, and pick the lowest validation loss. Use the test set only once at the end.</p>
+<div class="box example">Validation residuals 2, −1, 3 → $L_{val} = (4+1+9)/3 = 4.67$. If the losses for α = 0.1, 0.01, 0.001 are 18.4, 6.2, 9.7 → choose <b>α = 0.01</b>.</div>
+
+<table>
+<tr><th>BGD advantages</th><th>BGD disadvantages</th></tr>
+<tr><td>Stable update direction (full data)<br>Converges to the global minimum on convex loss (with good α)<br>No $(X^\top X)^{-1}$ needed<br>Works even when $X^\top X$ is singular</td><td>Every update scans the entire dataset<br>Slow on huge data (50 million rows → use mini-batch)<br>Needs all the data available<br>A bad α makes it slow or unstable</td></tr>
+</table>
+<div class="box trap"><b>Traps:</b> "The gradient points downhill, so loss always decreases regardless of α" → False (a large α overshoots). "Choose α using the test set" → False (use validation). "BGD computes $(X^\top X)^{-1}$" → False.</div>
+</section>
+
+<section class="topic" id="t6">
+<h2><span class="num">6</span>Stochastic &amp; Mini-Batch Gradient Descent</h2>
+<p class="oneline"><b>In one line:</b> BGD waits for the whole dataset before each update. <b>SGD</b> updates after <b>every single sample</b> (fast but noisy). <b>Mini-batch</b> updates after a small group of <b>b samples</b>, which is the practical middle ground.</p>
+
+<h3>Problem with Batch GD</h3>
+<p>Only <b>1 update per epoch</b>, even with 10 million rows. Issues: it waits before updating, has a high cost per update, puts pressure on memory and IO (500 GB logs), gives slow feedback (fraud detection must adapt fast), and does redundant work (identical ad impressions give the same gradient).</p>
+
+<h3>Stochastic Gradient Descent (SGD)</h3>
+<div class="box formula">Pick one random sample $i_t$ (uniformly), then update immediately:
+$$\theta_{t+1} = \theta_t - \alpha\,\nabla J_{i_t}(\theta_t)$$
+For linear regression with the half-squared loss $J_i=\frac12(\hat y_i-y_i)^2$ and $e_i = \hat y_i - y_i$:
+$$\frac{\partial J_i}{\partial\theta_0}=e_i,\qquad \frac{\partial J_i}{\partial\theta_1}=e_i\,x_i$$</div>
+<ul>
+<li><b>1 update uses 1 sample, but 1 epoch uses all m samples</b> → <b>m updates per epoch</b>. After E epochs: SGD makes E×m updates, BGD makes only E.</li>
+<li><b>Shuffle</b> the data at the start of every epoch. Real data is often ordered, and without shuffling the updates follow that order (biased).</li>
+<li>The SGD gradient is a random variable. It is <b>unbiased</b> (on average it equals the full gradient) but has high variance, so the path <b>zig-zags</b>.</li>
+<li>A single SGD step can <b>increase</b> the full loss. Judge SGD by its <b>trend</b>, not by individual steps.</li>
+<li>Learning rate: a constant α keeps bouncing near the optimum; a <b>decreasing α</b> explores early and settles later.</li>
+<li>"Stochastic" = random <b>sample selection</b>, not random parameters.</li>
+<li>Noise can help escape shallow local minima in non-convex problems (neural nets).</li>
+</ul>
+
+<h3>Mini-Batch GD</h3>
+<ul>
+<li>Shuffle → split into mini-batches of size <b>b</b> → average the gradient over a batch → update → next batch.</li>
+<li><b>Updates per epoch = ⌈m/b⌉</b>. b = 1 → SGD; b = m → BGD.</li>
+<li>Typical b = 16, 32, 64, 128, 256 (powers of 2 suit GPU hardware; the maths doesn't require it).</li>
+<li>Uses GPU parallelism well, needs only one batch in memory, and is <b>the most common choice in practice</b> (deep learning).</li>
+</ul>
+<div class="box key"><b>Pseudocode difference:</b> BGD adds up the gradients over all m samples and updates <b>once after the loop</b>. SGD moves the update line <b>inside</b> the sample loop (and shuffles each epoch). Accumulating gradients before updating silently turns SGD back into BGD.<br>
+SGD order: <code>for epoch</code> → <code>shuffle</code> → <code>for i in 1..m</code> → <code>compute ∇J_i</code> → <code>θ := θ − α∇J_i</code></div>
+
+<div class="box example"><b>Worked dry run</b>: data (1,2), (2,4), (3,6), (4,8); θ = [0, 0]; α = 0.1
+<p><b>BGD (1 epoch):</b> all predictions are 0 → errors −2, −4, −6, −8 → grad θ₀: −2, −4, −6, −8 (avg <b>−5</b>); grad θ₁: −2, −8, −18, −32 (avg <b>−15</b>).<br>θ = [0,0] − 0.1[−5, −15] = <b>[0.5, 1.5]</b>. Only 1 update; θ does not change after sample 1.</p>
+<p><b>SGD (1 epoch, shuffled order 2, 4, 1, 3):</b></p>
+<table>
+<tr><th>Step</th><th>Sample (x, y)</th><th>Prediction</th><th>Error e</th><th>Gradient [e, ex]</th><th>New θ</th></tr>
+<tr><td>1</td><td>(2, 4)</td><td>0</td><td>−4</td><td>[−4, −8]</td><td>[0.4, 0.8]</td></tr>
+<tr><td>2</td><td>(4, 8)</td><td>3.6</td><td>−4.4</td><td>[−4.4, −17.6]</td><td>[0.84, 2.56]</td></tr>
+<tr><td>3</td><td>(1, 2)</td><td>3.4</td><td>+1.4</td><td>[1.4, 1.4]</td><td>[0.70, 2.42]</td></tr>
+<tr><td>4</td><td>(3, 6)</td><td>7.96</td><td>+1.96</td><td>[1.96, 5.88]</td><td>[0.504, 1.832]</td></tr>
+</table>
+<p>4 updates in one epoch. The sign of the error flipped at step 3 because θ overshot (the model now over-predicts), which shows the noise.</p>
+<p><b>Mini-batch (b = 2):</b> Batch {S2, S4}: grads [−4, −8] and [−8, −32] → avg [−6, −20] → θ = [0.6, 2.0].<br>
+Batch {S1, S3}: predictions 2.6 and 6.6 → errors 0.6 and 0.6 → grads [0.6, 0.6] and [0.6, 1.8] → avg [0.6, 1.2] → θ = <b>[0.54, 1.88]</b>. 2 updates per epoch.</p>
+<p><b>Mini-batch (b = 3), uneven split:</b> {S2, S4, S1} → avg grad [−4.667, −14] → θ = [0.467, 1.4]. Then {S3}: prediction 4.667, e = −1.333 → grad [−1.333, −4] → θ = <b>[0.600, 1.800]</b>. ⌈4/3⌉ = 2 updates.</p>
+</div>
+
+<table>
+<tr><th>Aspect</th><th>Batch GD</th><th>SGD</th><th>Mini-Batch GD</th></tr>
+<tr><td>Samples per update</td><td>m</td><td>1</td><td>b</td></tr>
+<tr><td>Updates per epoch</td><td>1</td><td>m</td><td>⌈m/b⌉</td></tr>
+<tr><td>Cost per update</td><td>O(md)</td><td>O(d)</td><td>O(bd)</td></tr>
+<tr><td>Cost per epoch</td><td>O(md)</td><td>O(md)</td><td>O(md)</td></tr>
+<tr><td>First update</td><td>Slowest</td><td>Fastest</td><td>Intermediate</td></tr>
+<tr><td>Memory</td><td>High</td><td>Lowest</td><td>Moderate</td></tr>
+<tr><td>Stability / noise</td><td>Most stable, very low noise</td><td>Least stable, high noise</td><td>Stable enough; noise falls as b grows</td></tr>
+<tr><td>Path</td><td>Smooth</td><td>Zig-zag, oscillates near the optimum</td><td>Slightly noisy</td></tr>
+<tr><td>GPU use</td><td>May exceed memory</td><td>Under-uses GPU</td><td>Best fit for GPUs</td></tr>
+<tr><td>Typical use</td><td>Small data, teaching</td><td>Online learning, streaming</td><td>Deep learning, large-scale ML</td></tr>
+</table>
+<p><b>SGD advantages:</b> fastest first update, low memory, scales to huge m, can stream data, explores better. <b>SGD limitations:</b> oscillation, outliers cause big jumps, sensitive to α, needs many updates, hard to know when to stop, results vary across runs.</p>
+<div class="box trap"><b>Traps:</b> "Loss always decreases after every SGD update" → False. "b = 1 mini-batch = SGD" → True. "m = 1000, b = 100 → 1000 updates per epoch" → False (10 updates). "SGD ignores most of the data" → False (an epoch uses all samples). "More updates always means faster convergence" → False.</div>
+</section>
+
+<section class="topic" id="t7">
+<h2><span class="num">7</span>Evaluation Metrics (Regression &amp; Classification)</h2>
+<p class="oneline"><b>In one line:</b> A metric judges a <i>finished</i> model on test data. Choose the metric that matches the <b>cost of the error</b> that matters.</p>
+<p><b>Loss vs metric:</b> a training loss guides parameter updates (on training data); an evaluation metric judges a fixed model (on validation/test data). MSE can play either role depending on context. No single number tells everything.</p>
+
+<h2 class="sub">Part A – Regression metrics</h2>
+<p>Residual $e_i = y_i - \hat y_i$. Positive → the model predicted <b>too low</b>; negative → <b>too high</b>.</p>
+<div class="box formula">
+<table>
+<tr><th>Metric</th><th>Formula</th><th>Good for</th><th>Weakness</th></tr>
+<tr><td>MAE</td><td>$\frac1n\sum|e_i|$</td><td>Typical miss in original units; equal (linear) weight</td><td>Hides direction; doesn't emphasise rare big misses</td></tr>
+<tr><td>MAPE</td><td>$\frac{100}{n}\sum\left|\frac{e_i}{y_i}\right|$</td><td>Relative (%) error, scale-free</td><td><b>Undefined at $y_i=0$</b>, unstable near 0, over-weights small actual values</td></tr>
+<tr><td>MSE</td><td>$\frac1n\sum e_i^2$</td><td>Punishes large misses; used in optimisation</td><td><b>Squared units</b>; outlier-sensitive</td></tr>
+<tr><td>RMSE</td><td>$\sqrt{MSE}$</td><td>Large-error penalty, but back in original units</td><td>More outlier-sensitive than MAE</td></tr>
+</table>
+<p><b>R² (coefficient of determination):</b>
+$$TSS=\sum(y_i-\bar y)^2,\quad RSS=\sum(y_i-\hat y_i)^2,\quad R^2 = 1-\frac{RSS}{TSS}$$</p>
+<p><b>Adjusted R²</b> ($n$ = observations, $p$ = predictors excluding the intercept):
+$$R^2_{adj} = 1-(1-R^2)\frac{n-1}{n-p-1}$$</p></div>
+
+<table>
+<tr><th>R² value</th><th>Meaning</th></tr>
+<tr><td>R² = 1</td><td>Perfect fit (RSS = 0)</td></tr>
+<tr><td>R² = 0</td><td>No better than always predicting the mean (RSS = TSS)</td></tr>
+<tr><td>0 &lt; R² &lt; 1</td><td>Better than the mean baseline</td></tr>
+<tr><td>R² &lt; 0</td><td><b>Worse</b> than the mean baseline (RSS &gt; TSS)</td></tr>
+</table>
+<div class="box trap"><ul>
+<li>R² = 0.93 does <b>NOT</b> mean 93% accuracy or 7% average error. It is a comparison with the mean baseline. Use MAE/RMSE for error size.</li>
+<li>MSE = 9.25 does not mean "typical miss 9.25". It is in squared units; RMSE ≈ 3.04 is the comparable number.</li>
+<li><b>Same RMSE, different R²</b> is possible: the spread of y (TSS) differs.</li>
+<li>Training R² <b>never decreases</b> when you add a predictor (OLS with intercept), even a useless one. Adjusted R² <b>penalises</b> extra predictors and can go down. Usually $R^2_{adj} \le R^2$. It needs $n &gt; p+1$.</li>
+<li>If one error grows from 1 to 5: $\sum|e|$ rises by 4, but $\sum e^2$ rises by 24, so MSE/RMSE react more strongly.</li>
+</ul></div>
+
+<div class="box example"><b>Worked example</b>: 8 students, actual stipends y = 30, 35, 40, 45, 50, 55, 60, 65; Model A residuals: −2, +1, −3, +3, +1, −3, +4, −5
+<ul>
+<li>Σ|e| = 22 → <b>MAE = 22/8 = 2.75</b></li>
+<li>Σ APE = 45.50% → <b>MAPE = 5.69%</b> (e.g. S1: |−2|/30 = 6.67%)</li>
+<li>Σe² = 74 → <b>MSE = 9.25</b>, <b>RMSE = 3.04</b></li>
+<li>$\bar y = 47.5$; TSS = 306.25+156.25+56.25+6.25+6.25+56.25+156.25+306.25 = <b>1050</b></li>
+<li><b>R² = 1 − 74/1050 = 0.9295</b></li>
+<li>Adjusted R², Model A (p = 2): $1-\frac{74}{1050}\cdot\frac{7}{5} = \mathbf{0.9013}$</li>
+<li>Model B adds "roll-number last digit" (p = 3), RSS = 60: R² = 0.9429 (higher) but $R^2_{adj} = 1-\frac{60}{1050}\cdot\frac74 = \mathbf{0.9000}$ (lower) → the extra feature did <b>not</b> earn its place.</li>
+</ul></div>
+
+<h2 class="sub">Part B – Classification metrics</h2>
+<p>Regression errors have a <b>size</b>; classification errors have an <b>identity</b> (which class was confused with which).</p>
+<div class="box formula">
+$$\text{Accuracy}=\frac{\text{correct}}{\text{total}}$$
+$$\text{Precision}=\frac{TP}{TP+FP}\quad\text{(of the predicted positives, how many are right?)}$$
+$$\text{Recall (TPR)}=\frac{TP}{TP+FN}\quad\text{(of the actual positives, how many did we find?)}$$
+$$F1 = \frac{2\cdot P\cdot R}{P+R} = \frac{2TP}{2TP+FP+FN}$$</div>
+<ul>
+<li><b>Confusion matrix</b> (sklearn convention): <b>rows = actual, columns = predicted</b>. Diagonal = correct; off-diagonal = a specific error direction. Row total = actual count of a class; column total = how often it was predicted.</li>
+<li>"Positive" means the class currently being evaluated, not "good". In multiclass, take one class as positive and group all others as negative (one-vs-rest view).</li>
+<li>Missing positives is costly (disease, Needs-Support student) → <b>Recall</b>. False alarms are costly (spam filter) → <b>Precision</b>. Both matter → <b>F1</b>. F1 is high only if both are high, and it does not use TN.</li>
+<li>Undefined cases: if a class is never predicted, the precision denominator = 0; if a class never occurs, the recall denominator = 0.</li>
+</ul>
+
+<div class="box example"><b>Worked example</b>: 18 students, 3 classes (Ready, Practice, Support)
+<table>
+<tr><th>Actual \ Pred</th><th>R</th><th>P</th><th>S</th><th>Total</th></tr>
+<tr><td>R</td><td><b>6</b></td><td>1</td><td>1</td><td>8</td></tr>
+<tr><td>P</td><td>1</td><td><b>4</b></td><td>1</td><td>6</td></tr>
+<tr><td>S</td><td>0</td><td>2</td><td><b>2</b></td><td>4</td></tr>
+<tr><td>Pred total</td><td>7</td><td>7</td><td>4</td><td>18</td></tr>
+</table>
+<p>Accuracy = (6+4+2)/18 = <b>0.667</b>.</p>
+<p><b>Support as positive:</b> TP = 2 (S→S), FN = 2 (S→P), FP = 2 (R→S, P→S), TN = 12.<br>
+Precision = 2/4 = 0.5, Recall = 2/4 = 0.5, F1 = 4/(4+2+2) = 0.5.<br>
+So the model is 66.7% accurate overall, yet finds only half the Support students. Accuracy hides minority-class failure.</p>
+<p>Note: Ready → Practice counts as <b>TN</b> in the Support view (Support was correctly rejected), even though it is wrong in the 3-class task.</p>
+<p>Class scores: Ready P/R/F1 = 0.857/0.750/0.800; Practice = 0.571/0.667/0.615; Support = 0.5/0.5/0.5.</p></div>
+
+<h3>Averaging over classes</h3>
+<table>
+<tr><th>Average</th><th>How</th><th>Example result (F1)</th><th>Use when</th></tr>
+<tr><td><b>Macro</b></td><td>Simple mean of the class scores (each class gets an equal vote)</td><td>(0.8+0.615+0.5)/3 = 0.638</td><td>Small classes matter as much as big ones</td></tr>
+<tr><td><b>Weighted</b></td><td>Mean weighted by actual class count</td><td>(8·0.8+6·0.615+4·0.5)/18 = 0.672</td><td>Reflect class proportions</td></tr>
+<tr><td><b>Micro</b></td><td>Pool TP, FP, FN over all classes first</td><td>TP = 12, FP = 6, FN = 6 → 0.667</td><td>For single-label multiclass, <b>micro P = R = F1 = accuracy</b></td></tr>
+</table>
+<p>Weighted F1 &gt; macro F1 here because the weakest class (Support) is small, so weighting gives it less influence. Macro F1 is the mean of the class F1s, <b>not</b> the harmonic mean of macro-P and macro-R.</p>
+
+<div class="box summary"><b>Metric choice cheat:</b> typical error in units → MAE · big misses costly → RMSE/MSE · relative error → MAPE · vs mean baseline → R² · models with different numbers of predictors → Adjusted R² (+ validation) · all errors cost the same → Accuracy · which classes get confused → confusion matrix · missing positives costly → Recall · false alarms costly → Precision · balance → F1 · classes equal → Macro · by class size → Weighted.</div>
+</section>
+
+<section class="topic" id="t8">
+<h2><span class="num">8</span>Polynomial Regression &amp; Assumptions of Linear Regression</h2>
+<p class="oneline"><b>In one line:</b> Polynomial regression = ordinary linear regression on <b>new features</b> $x^2, x^3,\dots$. Linear regression is only trustworthy if its <b>5 assumptions</b> hold.</p>
+
+<h2 class="sub">Part A – Polynomial regression</h2>
+<p>A straight line $y=\beta_0+\beta_1x$ has a <b>constant slope</b>. If the data curves (e.g. stipend rises faster for high project scores), we need a slope that changes with x.</p>
+<div class="box formula">Create a new column $x^2$ (feature transformation $\phi(x) = (x, x^2)$):
+$$y=\beta_0+\beta_1x+\beta_2x^2\qquad\text{degree } n:\ y=\beta_0+\beta_1x+\dots+\beta_nx^n$$</div>
+<ul>
+<li><b>Not a new algorithm.</b> It uses the same OLS / GD; only the features change.</li>
+<li>It is <b>linear in the parameters</b> β and non-linear only in the original x.</li>
+<li><b>3D picture:</b> let $z=x^2$. Then $y=\beta_0+\beta_1x+\beta_2z$ is a <b>plane</b> in (x, z, y) space. Seen along the path $z=x^2$, the plane looks like a curve in the (x, y) plot.</li>
+<li>Degree n → <b>n+1 columns</b> (with intercept) → can bend up to <b>n−1</b> times. Degree 1: 2 cols, straight; degree 2: 3 cols, one bend; degree 5: 6 cols, up to 4 bends.</li>
+</ul>
+<div class="box trap"><b>Overfitting:</b> degree 1 underfits, degree 2 fits well, degree 8 overfits. A high degree can twist through every training point (lower training error) but fits <b>noise</b>, so it predicts new data badly. Lower training error alone is NOT a reason to choose it. Also, R² rising when you add $x^3$ does not prove $x^3$ is useful.</div>
+
+<h2 class="sub">Part B – The 5 assumptions of linear regression</h2>
+<p>These assumptions matter mostly for <b>inference</b> (trusting and interpreting coefficients). Residual $e = y-\hat y$.</p>
+<table>
+<tr><th>#</th><th>Assumption</th><th>What it says</th><th>How to check</th><th>Sign of violation</th><th>Fix</th></tr>
+<tr><td>1</td><td><b>Linearity</b></td><td>The central trend of y vs x is linear (not every point on a line)</td><td>Scatter plot of y vs each x; residual vs $\hat y$ plot</td><td>Curve / <b>U-shape</b> in residuals</td><td>Log/sqrt transform, add polynomial terms</td></tr>
+<tr><td>2</td><td><b>Normality of residuals</b></td><td>Residuals ~ $N(0,\sigma^2)$: centred at 0, big errors rare</td><td><b>Histogram</b> of residuals (bell shape)</td><td>Heavily skewed histogram</td><td>Transform the target, more data</td></tr>
+<tr><td>3</td><td><b>Homoscedasticity</b></td><td><b>Constant</b> spread of residuals at every level of x / $\hat y$</td><td>Residual vs $\hat y$ plot</td><td><b>Funnel</b> shape (spread grows) = heteroscedasticity</td><td>Log, sqrt or inverse transform</td></tr>
+<tr><td>4</td><td><b>No autocorrelation</b></td><td>Residuals are independent; one doesn't predict the next</td><td>Residual vs time/order plot</td><td>Long runs of + then − (pattern), common in time series</td><td>Add time features</td></tr>
+<tr><td>5</td><td><b>No multicollinearity</b></td><td>Features are not highly correlated with each other</td><td>Correlation matrix, VIF</td><td>Correlation &gt; 0.9; unstable coefficients</td><td>Drop or combine features</td></tr>
+</table>
+
+<h3>Multicollinearity in detail</h3>
+<ul>
+<li>If $X_1 = a_0 + a_1X_2 + \varepsilon$, then $Y=\beta_0+\beta_1X_1+\beta_2X_2$ effectively becomes a function of $X_2$ only. We can't separate the individual effects.</li>
+<li><b>Inference:</b> bad, because β₁ and β₂ become unreliable (e.g. corr 0.98 gives β₁ = 15.2, β₂ = −14.8, which nearly cancel).</li>
+<li><b>Prediction only:</b> usually less harmful; predictions can still be fine.</li>
+<li>Typical correlated pairs: website visitors &amp; page views; marketing spend &amp; ad clicks.</li>
+<li><b>Perfect</b> multicollinearity (e.g. $X_4 = 0.5X_3$ exactly) → $X^\top X$ is singular → OLS fails.</li>
+</ul>
+<div class="box deriv"><b>PROOF – Perfect multicollinearity makes $X^\top X$ singular</b>
+<ol><li>The columns of X are linearly dependent, so there is a <b>non-zero</b> vector c with $Xc = 0$.</li>
+<li>Multiply both sides by $X^\top$: $X^\top X c = X^\top 0 = 0$.</li>
+<li>So $X^\top X$ sends a non-zero vector to 0, which means its columns are dependent.</li>
+<li>Therefore $X^\top X$ is <b>singular</b>: $\det(X^\top X)=0$, and $(X^\top X)^{-1}$ does <b>not exist</b>, so $\hat\beta = (X^\top X)^{-1}X^\top y$ cannot be computed.</li></ol>
+<p><b>Example:</b> $X=\begin{bmatrix}1&1&2\\1&2&3\\1&3&4\end{bmatrix}$ (col 3 = col 1 + col 2) → $X^\top X=\begin{bmatrix}3&6&9\\6&14&20\\9&20&29\end{bmatrix}$, $\det = 0$.</p></div>
+<div class="box trap"><b>T/F traps:</b> "Polynomial regression needs a different training algorithm" → F. "Heteroscedasticity = unequal error spread" → T. "Multicollinearity always makes predictions inaccurate" → F. "Linearity needs every point exactly on a line" → F. "Perfect multicollinearity gives det = 1" → F (det = 0).</div>
+</section>
+
+<section class="topic" id="t9">
+<h2><span class="num">9</span>Bias, Variance &amp; the Trade-off</h2>
+<p class="oneline"><b>In one line:</b> <b>Bias</b> = how far the model's <i>average</i> prediction is from the truth (too simple). <b>Variance</b> = how much the model changes when the training data changes (too complex). Reducing one usually increases the other.</p>
+
+<h3>Setting the stage</h3>
+<div class="box formula">$$Y = f(X) + \varepsilon$$
+<ul><li>$f(X)$ = true hidden function, $Y$ = observed output, $\varepsilon$ = random noise (<b>irreducible error</b>).</li>
+<li>$E(\varepsilon)=0$, $Var(\varepsilon)=\sigma^2 = E(\varepsilon^2)$.</li></ul></div>
+<ul>
+<li>We learn $\hat f(x)$ from a <b>sample</b>. It is an <b>estimator</b> of f (like the sample mean estimates the population mean).</li>
+<li>A different training sample gives a different model, so <b>$\hat f(x)$ is a random variable</b> (for a fixed x). Y is also random because of ε.</li>
+</ul>
+
+<h3>The "God's-eye" experiment (true f(x) = x²)</h3>
+<table>
+<tr><th>Case</th><th>Model</th><th>Bias</th><th>Variance</th><th>Result</th></tr>
+<tr><td>1</td><td>Straight line on each of 3 samples</td><td>High (can't capture the curve)</td><td>Low (3 lines look alike)</td><td><b>Underfit</b></td></tr>
+<tr><td>2</td><td>High-degree polynomial on each sample</td><td>Low (fits its training data)</td><td>High (3 curves wildly different)</td><td><b>Overfit</b></td></tr>
+<tr><td>—</td><td>Right complexity</td><td>Low</td><td>Low</td><td>Good fit</td></tr>
+</table>
+
+<div class="box formula"><b>Definitions</b>
+$$\text{Bias}(\hat f(x)) = E[\hat f(x)] - f(x)$$
+$$\text{Var}(\hat f(x)) = E\big[(\hat f(x) - E[\hat f(x)])^2\big]$$
+<b>Unbiased</b> estimator: $E[\hat f(x)] = f(x)$ (e.g. if 5 models' average slope equals the true slope γ).
+<p><b>Bias–variance decomposition</b> (at a point x):
+$$MSE = E[(Y-\hat f(x))^2] = \underbrace{\text{Bias}^2 + \text{Variance}}_{\text{reducible}} + \underbrace{\sigma^2}_{\text{irreducible}}$$</p></div>
+<details class="opt"><summary>Optional: proof sketch (stated as beyond lecture scope)</summary>
+<p>Write $Y-\hat f = (f-E\hat f) + (E\hat f - \hat f) + \varepsilon$. Square it and take the expectation. The cross terms vanish because $E[\varepsilon]=0$, ε is independent of $\hat f$, and $E[E\hat f-\hat f]=0$. What remains is $(f-E\hat f)^2 + E[(\hat f-E\hat f)^2] + E[\varepsilon^2] = \text{Bias}^2+\text{Var}+\sigma^2$.</p></details>
+
+<h3>The trade-off</h3>
+<p>As model complexity increases, <b>Bias² falls</b> and <b>Variance rises</b>. Total error is U-shaped. Pick the complexity at the <b>minimum total error</b>: left of it is underfitting, right of it is overfitting.</p>
+<div class="box example"><b>Dartboard analogy</b> (bull's-eye = truth; each dart = a model trained on a different sample):<br>
+Tight cluster on the bull's-eye → Low bias, low variance · Tight cluster far away → <b>High bias, low variance</b> · Spread around the centre → <b>Low bias, high variance</b> · Spread and far → High bias, high variance.</div>
+<div class="box example"><b>Quick numbers:</b> $E[\hat f]=12,\ f=10$ → Bias = 2. With Bias = 2, Var = 3, σ² = 1 → MSE = 4+3+1 = <b>8</b>. Bias² = 1, Var = 9, σ² = 2 → total 12 (variance dominates).</div>
+
+<h3>Real world: we can't compute bias and variance exactly</h3>
+<p>We don't know the true f, and we have only <b>one</b> sample dataset (e.g. a Kaggle CSV), not many. So we <b>diagnose</b> from symptoms:</p>
+<table>
+<tr><th>Symptom</th><th>Diagnosis</th><th>Fix</th></tr>
+<tr><td>Train 70%, Val 68% (both low)</td><td><b>High bias</b> (underfit)</td><td>More complex model, better features. More data alone does NOT fix it.</td></tr>
+<tr><td>Train 99%, Val 82% (big gap)</td><td><b>High variance</b> (overfit)</td><td>Simplify (limit tree depth / prune), regularise, <b>more data</b></td></tr>
+<tr><td>Train 98%, Val 97%</td><td>Good fit</td><td>—</td></tr>
+</table>
+<ul>
+<li><b>Train/val split</b> simulates "unseen data".</li>
+<li><b>K-fold cross-validation:</b> train k times, each fold taking a turn as validation. If the score changes a lot across folds, the model is sensitive to the data, which indicates <b>higher variance</b>.</li>
+<li><b>Learning curves</b> (error vs training size): high bias → both errors high and close, more data doesn't help. High variance → low train error and much higher val error; the gap shrinks as data grows, so <b>more data helps</b>.</li>
+</ul>
+<div class="box trap"><b>Traps:</b> "MSE = Bias + Var + noise" → F (Bias <b>squared</b>). "A more complex model reduces irreducible error" → F. "High bias always means high variance" → F (usually opposite). "An underfit model changes drastically with new data" → F. "99% train, 98% val = high variance" → F (small gap = good fit). "True bias and variance can be computed from a real dataset" → F. A linear model on cubic data → high bias, low variance, underfit.</div>
+</section>
+
+<section class="topic" id="t10">
+<h2><span class="num">10</span>Feature Selection</h2>
+<p class="oneline"><b>In one line:</b> Keep only the useful columns. Remove <b>redundant</b> (duplicate) and <b>irrelevant</b> (noise) features, either with quick statistical <b>filters</b> or by testing subsets with the actual model (<b>wrappers</b>).</p>
+
+<h3>Why select features?</h3>
+<ul>
+<li>More columns ≠ more information. Useless features let the model fit noise → <b>higher variance</b>, worse validation score.</li>
+<li>Benefits: faster and cheaper (efficiency), easier to explain, more stable coefficients (less multicollinearity).</li>
+<li>Feature types: <b>Relevant</b> (stable signal, e.g. no. of projects), <b>Redundant</b> (repeats another, e.g. CGPA_copy), <b>Irrelevant</b> (varies but no relation, e.g. Random_number).</li>
+<li><b>Selection ≠ transformation.</b> Transformation <i>creates</i> new columns (x → x²); selection <i>keeps a subset</i> of existing ones. Both can be in one pipeline (create first, then select).</li>
+<li>"Most important feature" is not absolute. It depends on the target, model, metric, sample and the other features present.</li>
+</ul>
+
+<h2 class="sub">Filter methods (screen before modelling, cheap)</h2>
+<table>
+<tr><th>Filter</th><th>Rule</th><th>Caution</th></tr>
+<tr><td><b>Duplicate removal</b></td><td>Two columns equal in every row → keep one (clearer name, fewer missing values, cheaper to collect; check it isn't a leakage column)</td><td>Safe. Duplicates also cause perfect multicollinearity.</td></tr>
+<tr><td><b>Variance threshold</b></td><td>$Var(f_j)=\frac1n\sum(x_{ij}-\bar x_j)^2$; remove if $Var &lt; \tau$</td><td>Constant [5,5,5,5,5] → var 0, remove. A rare binary [0,0,0,0,1] (var 0.16) may still be very predictive. An identifier [101..105] (var 2) can vary a lot and still be useless. Depends on units/scale.</td></tr>
+<tr><td><b>Feature–target correlation</b> (Pearson)</td><td>$r=\dfrac{\sum(x-\bar x)(y-\bar y)}{\sqrt{\sum(x-\bar x)^2\sum(y-\bar y)^2}}$; e.g. remove if $|r|&lt;0.30$</td><td>Measures <b>linear</b> association only. It misses non-linear relations and interactions, is outlier-sensitive, and correlation ≠ causation.</td></tr>
+<tr><td><b>Feature–feature correlation</b></td><td>If two inputs have corr ≈ 0.95, keep one</td><td>Don't blindly drop $x^2$ just because it correlates with $x$; it may be needed for curvature.</td></tr>
+</table>
+<div class="box example"><b>Key counter-example (zero correlation, perfect relationship):</b> x = −2, −1, 0, 1, 2 and y = x² = 4, 1, 0, 1, 4.<br>
+$\bar x=0,\ \bar y=2$. Numerator = (−2)(2)+(−1)(−1)+(0)(−2)+(1)(−1)+(2)(2) = −4+1+0−1+4 = <b>0</b> → r = 0.<br>
+A correlation filter would remove x, even though y is <b>completely determined</b> by x.</div>
+<p><b>Filters:</b> ✓ simple, fast, scalable, model-independent, a good first stage. ✗ ignore interactions, the score may not match the final model, the threshold is arbitrary, linear measures miss non-linear signal.</p>
+
+<h2 class="sub">Wrapper methods (let the model judge subsets)</h2>
+<p><b>Wrapper loop:</b> generate a candidate subset → train the chosen model → evaluate with <b>cross-validation</b> → generate the next subset → stop. (Training score always improves with more features, so use CV scores.)</p>
+<table>
+<tr><th>Method</th><th>How</th><th>No. of models</th></tr>
+<tr><td><b>Exhaustive</b></td><td>Try every non-empty subset</td><td>$2^p-1$ (p = 4 → 15; p = 20 → 1,048,575). <b>Exponential</b>. Finds the best subset in the search space, but is costly and can overfit the validation.</td></tr>
+<tr><td><b>Backward elimination</b></td><td>Start with all features; at each stage remove the feature whose removal gives the best score</td><td>$1+p+(p-1)+\dots+2 = \frac{p(p+1)}{2}$ (p = 4 → 10; p = 6 → 21). <b>Quadratic</b></td></tr>
+<tr><td><b>Forward selection</b></td><td>Start with no features (predict $\bar y$); add the feature giving the best improvement; repeat</td><td>Also about quadratic</td></tr>
+</table>
+<div class="box example"><b>Backward elimination example</b> (CV R²): all {f1,f2,f3,f4} = 0.89 → remove one: {f2,f3,f4} 0.81, {f1,f3,f4} 0.71, <b>{f1,f2,f4} 0.91</b>, {f1,f2,f3} 0.65 → drop f3 → next: {f2,f4} 0.79, {f1,f4} 0.81, <b>{f1,f2} 0.83</b> → drop f4 → {f2} 0.63 vs {f1} 0.53.<br>
+<b>Choose the best subset seen on the whole path: {f1, f2, f4} (0.91)</b>, not the last or smallest one.<br><br>
+<b>Forward selection example:</b> {f1} 0.63 (best of singles) → {f1,f4} 0.80 → {f1,f4,f3} 0.85 → all four 0.83 → best = <b>{f1, f4, f3}</b>.</div>
+<ul>
+<li><b>Greedy:</b> a removed (or added) feature is never reconsidered, so the method can miss the global best subset.</li>
+<li><b>Forward</b> when p is large and you want a small subset (keep 10 of 100). <b>Backward</b> when you want to keep most features (90 of 100).</li>
+<li>Wrappers: ✓ optimise for the actual model and metric, capture interactions. ✗ expensive, can overfit the search, the subset may not transfer to another model.</li>
+</ul>
+
+<table>
+<tr><th>Criterion</th><th>Filter</th><th>Wrapper</th></tr>
+<tr><td>Uses model performance?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Captures interactions?</td><td>Usually no</td><td>Yes</td></tr>
+<tr><td>Model-specific?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Cost</td><td>Low</td><td>High</td></tr>
+<tr><td>Best role</td><td>Fast screening</td><td>Careful subset search</td></tr>
+</table>
+<p>Practical strategy: thousands of columns → filters first; manageable count with interactions → wrapper; usually <b>filter, then wrapper</b> on the reduced set. Always compare against the all-features baseline.</p>
+
+<div class="box trap"><b>Leakage trap:</b> computing correlations or selecting features on the <b>entire dataset</b> and then cross-validating gives an <b>optimistic (wrong)</b> score. Do feature selection <b>inside each training fold</b> only. Never use the test set to choose features or thresholds; use it once at the end.<br>
+<b>Workflow:</b> define goal &amp; metric → split → remove duplicates → filters → wrapper → tune inside CV → compare to baseline → final test once.</div>
+<div class="box trap"><b>T/F:</b> "Smallest subset is always best" → F. "Low variance = useless" → F. "High variance = predictive" → F. "Two models can select different features" → T. "If 7 and 18 features score equally, prefer 7" → T (simpler).</div>
+</section>
+
+<section class="topic" id="t11">
+<h2><span class="num">11</span>Principal Component Analysis (PCA)</h2>
+<p class="oneline"><b>In one line:</b> PCA <b>rotates the axes</b> so the new axes point where the data spreads the most, then keeps only the top k axes (principal components). It is an <b>unsupervised, linear feature-extraction</b> method.</p>
+
+<h3>Why reduce dimensions?</h3>
+<p>Image example: cropping to just the object gives about the same accuracy as the full image, but the background pixels add mostly noise and computation. More features → slower models that may learn noise.</p>
+<ul>
+<li><b>Feature selection</b> keeps some <i>original</i> axes and discards the others.</li>
+<li><b>Feature extraction (PCA)</b> builds <i>new</i> rotated orthogonal axes, e.g. PC1 = $w_1x_1+w_2x_2+w_3x_3$.</li>
+<li>If the spread already lies along one original axis (rooms var 4.5 vs grocery shops var 0.05), simple selection is enough. If the data lies <b>diagonally</b> (bedroom area and washroom area rise together), PCA's PC1 ("overall house size") captures about 96%, and PC2 (perpendicular) captures the small "contrast".</li>
+<li>Number of PCs ≤ number of original features.</li>
+</ul>
+
+<h3>Building blocks</h3>
+<div class="box formula">
+<p><b>Centering:</b> $X_c = X - \mathbf 1\mu^\top$ (each column gets mean 0). If units differ (rupees vs years), <b>standardise</b>: $z_{ij}=(x_{ij}-\mu_j)/s_j$.</p>
+<p><b>Projection</b> of a centred point $x_i$ on a unit vector u ($\|u\|=1$): score $z_i = u^\top x_i$, projected point $= z_i u$.</p>
+<p>Pythagoras: $\|x_i\|^2 = z_i^2 + \|e_i\|^2$, so <b>maximising the variance of the projections = minimising the reconstruction error</b>.</p>
+<p><b>Covariance:</b> $Cov(x,y)=\frac{1}{n-1}\sum(x_i-\bar x)(y_i-\bar y)$. Covariance matrix $S=\frac{1}{n-1}X_c^\top X_c$ is $p\times p$ and <b>symmetric</b>: the diagonal holds the variances, the off-diagonal entries the covariances.</p>
+<p><b>Eigen:</b> $Sv=\lambda v$; find λ from $|S-\lambda I|=0$. An eigenvector's direction is not rotated by S, only scaled by λ.</p>
+</div>
+<ul>
+<li>Covariance sign: + (both rise together), − (one up, one down), ≈ 0 (no <i>linear</i> co-movement). Zero covariance does <b>not</b> mean independence (y = x² gives Cov = 0). Covariance depends on units and is unbounded; correlation = Cov/(σ_x σ_y).</li>
+<li><b>Key result:</b> the best directions are the <b>eigenvectors of S</b>, and each <b>eigenvalue = variance captured</b> along it: $Var(z_j)=v_j^\top S v_j=\lambda_j$. (The optimisation proof is beyond the course.)</li>
+<li>PCs are <b>orthogonal</b>, and the PC scores are <b>uncorrelated</b> (the covariance of Z is diagonal).</li>
+</ul>
+
+<h3>PCA procedure</h3>
+<ol>
+<li><b>Split</b> the data first. Fit everything on the training set only.</li>
+<li>Centre (and standardise if needed) using the training μ and s.</li>
+<li>Covariance $S=\frac{1}{n-1}X_c^\top X_c$ ($p\times p$).</li>
+<li>Eigen-decompose: $Sv_j=\lambda_jv_j$.</li>
+<li><b>Sort</b> by eigenvalue, largest first: the largest λ gives PC1. (If λ₁ &gt; λ₃ &gt; λ₂, then PC1 = v₁, PC2 = v₃, PC3 = v₂.)</li>
+<li>Choose k; form $W_k=[v_1\cdots v_k]$ ($p\times k$).</li>
+<li>Project: $Z = X_cW_k$ ($n\times k$). For test data, use the <b>training</b> μ and $W_k$: $Z_{test}=(X_{test}-\mathbf 1\mu_{tr}^\top)W_k$. Never refit on test data.</li>
+</ol>
+
+<div class="box formula"><b>Choosing k</b>
+$$\text{Total variance} = \sum_j \lambda_j = \text{trace}(S),\qquad EVR_j=\frac{\lambda_j}{\sum_\ell\lambda_\ell},\qquad \text{Cumulative}_k=\frac{\sum_{j\le k}\lambda_j}{\sum_\ell \lambda_\ell}$$
+<ul><li><b>Threshold:</b> smallest k reaching 90–95% cumulative EVR (then validate).</li>
+<li><b>Scree / elbow:</b> plot the sorted eigenvalues and pick k where they flatten.</li>
+<li><b>Visualisation:</b> k = 2 or 3.</li>
+<li><b>Prediction:</b> treat k as a hyperparameter and tune it with cross-validation. Variance ≠ predictive relevance; a dropped low-variance PC might hold the key signal.</li></ul></div>
+
+<div class="box example"><b>Worked example</b>: houses A (2,1), B (4,3), C (6,5)
+<p>μ = [4, 3] → $X_c = \begin{bmatrix}-2&-2\\0&0\\2&2\end{bmatrix}$ → $S = \frac12 X_c^\top X_c = \frac12\begin{bmatrix}8&8\\8&8\end{bmatrix} = \begin{bmatrix}4&4\\4&4\end{bmatrix}$</p>
+<p>$|S-\lambda I| = (4-\lambda)^2 - 16 = 0$ → λ = 8 or 0.</p>
+<p>PC1: $v_1=\frac{1}{\sqrt2}[1,1]$, λ₁ = 8 (both features increase together = "overall size"). PC2: $v_2=\frac1{\sqrt2}[1,-1]$, λ₂ = 0.</p>
+<p>Scores on PC1: $z = X_cv_1 = [-2\sqrt2,\ 0,\ 2\sqrt2] \approx [-2.83, 0, 2.83]$.</p>
+<p>EVR(PC1) = 8/8 = <b>100%</b>. All points lie on one line, so 2D → 1D loses nothing.</p>
+<p><b>Projection example:</b> x = [3, 1], u = [1, 1]/√2 → z = 4/√2 = 2.83; projected point = [2, 2]; the residual [1, −1] is ⊥ u (information lost).</p>
+<p><b>Choosing k:</b> eigenvalues [6, 2, 1, 0.5], total 9.5 → cumulative 63.2%, 84.2%, <b>94.7%</b>, 100% → k = 3 for ≥ 90%.</p></div>
+
+<h3>When PCA fails</h3>
+<ul>
+<li><b>Circular / isotropic data</b> (λ₁ ≈ λ₂): no dominant direction.</li>
+<li><b>Class separation in a low-variance direction:</b> PCA ignores y, so projecting onto PC1 can merge the classes.</li>
+<li><b>Non-linear structure</b> (curves, spirals, concentric circles): linear PCA can't unroll it.</li>
+</ul>
+<p><b>PCA helps with:</b> visualisation, compression, faster learning, removing linear redundancy (multicollinearity), noise reduction. <b>It doesn't guarantee:</b> better prediction, interpretable/causal meaning, class separation, or keeping a low-variance but predictive feature. Fewer PCs → lower variance but more bias.</p>
+<table>
+<tr><th>Criterion</th><th>Feature selection</th><th>PCA (extraction)</th></tr>
+<tr><td>What is reduced</td><td>Number of original columns</td><td>Number of new component axes</td></tr>
+<tr><td>Original meaning kept?</td><td>Yes</td><td>Usually not</td></tr>
+<tr><td>Correlated features</td><td>Keep one, drop the other</td><td>Combine the shared variation into one direction</td></tr>
+<tr><td>Uses target y?</td><td>Depends on the method</td><td><b>No</b> (unsupervised)</td></tr>
+<tr><td>Idea</td><td>Keep or discard columns</td><td>Rotate the axes, then project</td></tr>
+</table>
+<div class="box trap"><b>Traps:</b> PCA uses y → F. PCs are uncorrelated → T. Standardisation is always required → F (only if units/scales differ). Eigenvalue = variance of the scores → T. PCA can unfold a curved manifold → F. Fitting scaling/PCA on the full data and then cross-validating → <b>leakage</b>: fit PCA inside each training fold. Rare but predictive flag → use <b>selection</b>, not PCA. 500-D embedding to plot → PCA.</div>
+</section>
+
+<section class="topic" id="t12">
+<h2><span class="num">12</span>Regularization (Ridge L2 &amp; Lasso L1)</h2>
+<p class="oneline"><b>In one line:</b> Add a <b>penalty on large coefficients</b> to the loss. Ridge (L2) shrinks all coefficients towards 0; Lasso (L1) can make some <b>exactly 0</b>, so it also selects features.</p>
+
+<h3>Why regularise?</h3>
+<p>Overfitting (low bias, <b>high variance</b>) shows up as <b>huge coefficients</b> (steep slopes). Model A: y = 2x+10 vs Model B: y = 30x−18. Both predict 12 at x = 1, but at x = 1.5 A gives 13 (Δy = 1) while B gives 27 (Δy = 15). A big slope means a tiny input change causes a big output change, which is poor generalisation. A slope of 4500 means Δx = 0.01 changes the prediction by 45.</p>
+<p>Types: Ridge (L2), Lasso (L1), Elastic Net (both; out of scope).</p>
+
+<h2 class="sub">Ridge Regression (L2)</h2>
+<div class="box formula">$$L_{Ridge}=\sum_{i=1}^n(y_i-mx_i-c)^2+\lambda m^2\qquad\text{(general: } \textstyle\sum(y_i-\hat y_i)^2+\lambda\sum_{j=1}^p w_j^2)$$
+λ ≥ 0 is a hyperparameter (penalty strength). <b>The intercept is NOT penalised</b> (the sum starts at j = 1).</div>
+<div class="box deriv"><b>DERIVATION – Ridge slope (1 feature)</b>
+<p><b>Step 1:</b> $\partial L/\partial c = -2\sum(y_i-mx_i-c)=0 \Rightarrow c=\bar y-m\bar x$ (same as OLS; the penalty doesn't contain c).</p>
+<p><b>Step 2:</b> substitute: $L(m)=\sum[(y_i-\bar y)-m(x_i-\bar x)]^2+\lambda m^2$</p>
+<p><b>Step 3:</b> $\dfrac{dL}{dm}=-2\sum(x_i-\bar x)[(y_i-\bar y)-m(x_i-\bar x)]+2\lambda m=0$</p>
+<p>Divide by 2: $-\sum(x_i-\bar x)(y_i-\bar y)+m\sum(x_i-\bar x)^2+\lambda m=0$</p>
+<p>$$\boxed{m_{Ridge}=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2+\lambda}}$$</p>
+<p>λ sits in the <b>denominator</b>. As λ grows, m shrinks towards 0 but <b>never reaches exactly 0</b> (dividing by a finite number never gives 0).</p>
+<p><b>Multi-feature (formula only, derivation out of scope):</b> $\beta_{ridge}=(X^\top X+\lambda I)^{-1}X^\top y$. Adding $\lambda I$ makes the matrix <b>always invertible</b> for λ &gt; 0, so Ridge handles <b>multicollinearity</b>.</p></div>
+
+<h3>Ridge properties</h3>
+<ol>
+<li><b>Never exactly zero:</b> coefficients shrink asymptotically (e.g. 10⁻⁵). Ridge always keeps <b>all</b> features, so it does <b>no feature selection</b>.</li>
+<li><b>Asymmetric shrinkage:</b> bigger coefficients are penalised much more (w = 5000 → penalty 25,000,000λ; w = 1 → λ), so the largest shrink fastest.</li>
+<li><b>Bias–variance:</b> λ↑ → bias rises slightly and variance falls a lot, giving better generalisation. Training error goes <b>up</b>, test error goes <b>down</b>.</li>
+<li><b>Loss curve shifts:</b> as λ grows, the parabola's minimum moves towards m = 0 (27 → 16 → 6) and becomes narrower.</li>
+<li>Most useful with N ≥ 2 features.</li>
+</ol>
+<table>
+<tr><th>λ</th><th>Slope</th><th>Regime</th></tr>
+<tr><td>λ = 0</td><td>OLS, large</td><td>Overfitting (low bias, high variance)</td></tr>
+<tr><td>Optimal λ</td><td>Moderate</td><td>Good fit</td></tr>
+<tr><td>λ → ∞</td><td>≈ 0 (flat line, predicts ≈ mean)</td><td>Underfitting (high bias, low variance)</td></tr>
+</table>
+
+<h2 class="sub">Lasso Regression (L1)</h2>
+<div class="box formula">$$L_{Lasso}=\sum(y_i-\hat y_i)^2+\lambda\sum_{j=1}^p|w_j|$$
+LASSO = Least Absolute Shrinkage and Selection Operator.</div>
+<ul>
+<li>Drives unimportant coefficients <b>exactly to 0</b>, giving <b>automatic feature selection</b> and a <b>sparse</b> model.</li>
+<li>λ = 0 → OLS (overfit); intermediate λ → some features become 0 (the sweet spot); very large λ → all become 0 and ŷ = c (underfit).</li>
+<li><b>No closed form</b> (|w| has a kink at 0, so it isn't differentiable there). It needs iterative optimisation (coordinate descent).</li>
+<li>Analogy: Ridge turns down every speaker's volume; Lasso is a talent-show judge who sends the weak performers home.</li>
+</ul>
+<div class="box deriv"><b>WHY Lasso gives exact zeros (1 feature)</b>
+<p>$L=\sum[(y_i-\bar y)-m(x_i-\bar x)]^2+\lambda|m|$. |m| isn't differentiable at 0, so split into cases. Let N = $\sum(x_i-\bar x)(y_i-\bar y)$ and D = $\sum(x_i-\bar x)^2$.</p>
+<p><b>Case m &gt; 0</b> (|m| = m): $-2N+2mD+\lambda=0 \Rightarrow m=\dfrac{N-\lambda/2}{D}$. The worksheet absorbs the ½ into λ and writes $m=\dfrac{N-\lambda}{D}$.<br>λ is <b>subtracted in the numerator</b>. Once λ ≥ N, the formula would go negative, which contradicts m &gt; 0, so the algorithm <b>clips m to exactly 0</b>.</p>
+<p><b>Case m &lt; 0</b> (|m| = −m): $m=\dfrac{N+\lambda}{D}$. λ pushes a negative m up towards 0, and it is clipped at 0 too.</p>
+<p><b>Compare Ridge:</b> $m=\dfrac{N}{D+\lambda}$, where λ is in the <b>denominator</b>, so m is tiny but never exactly 0.</p></div>
+<div class="box example"><b>Numbers:</b> N = 80, D = 40.<br>
+Lasso: λ = 30 → m = (80−30)/40 = 1.25; λ = 80 → m = <b>0</b>; λ = 120 → formula gives −1, so it is clipped to <b>0</b>.<br>
+Ridge: λ = 10⁶ → m = 80/1,000,040 ≈ 0.00008 (not zero).<br>
+Penalties for w = [5, −2, 8]: L1 = 5+2+8 = <b>15</b>; L2 = 25+4+64 = <b>93</b>.</div>
+<div class="box example"><b>Ridge closed-form numerical:</b> $X^\top X=\begin{bmatrix}4&2\\2&4\end{bmatrix}$, $X^\top y=\begin{bmatrix}10\\6\end{bmatrix}$, λ = 2.<br>
+$X^\top X+2I=\begin{bmatrix}6&2\\2&6\end{bmatrix}$, det = 32, inverse = $\frac1{32}\begin{bmatrix}6&-2\\-2&6\end{bmatrix}$.<br>
+$\beta_{ridge}=\frac1{32}[60-12,\ -20+36]=\frac{1}{32}[48, 16]=[\mathbf{1.5,\ 0.5}]$.<br>
+OLS: det = 12, $\beta_{OLS}=\frac1{12}[40-12,\ -20+24]=[2.33,\ 0.33]$.<br>
+Σβ²: Ridge 2.50 &lt; OLS 5.54, so Ridge's coefficients are smaller.</div>
+
+<table>
+<tr><th>Aspect</th><th>Ridge (L2)</th><th>Lasso (L1)</th></tr>
+<tr><td>Penalty</td><td>$\lambda\sum w_j^2$</td><td>$\lambda\sum|w_j|$</td></tr>
+<tr><td>Shrinkage</td><td>Towards 0, never exactly 0</td><td>Some coefficients exactly 0</td></tr>
+<tr><td>Feature selection</td><td>No (keeps all)</td><td>Yes (sparse model)</td></tr>
+<tr><td>λ position in formula</td><td>Denominator</td><td>Numerator (subtraction)</td></tr>
+<tr><td>Constraint shape</td><td>Circle (smooth)</td><td>Diamond (corners on the axes, where some w = 0)</td></tr>
+<tr><td>Loss shape</td><td>Smooth parabola</td><td>V-shaped kink at 0</td></tr>
+<tr><td>Closed form</td><td>Yes: $(X^\top X+\lambda I)^{-1}X^\top y$</td><td>No (iterative)</td></tr>
+<tr><td>Best when</td><td>All features matter; <b>multicollinearity</b> (correlated sensors)</td><td>Many irrelevant features; need an interpretable/simple model (genes, scorecards)</td></tr>
+<tr><td>Regularisation path</td><td>All curves approach 0, none touches it</td><td>Curves hit 0 one by one</td></tr>
+</table>
+<p>With highly correlated features, Lasso may arbitrarily pick one of the group, which is unstable, so prefer Ridge there.</p>
+
+<h3>Practical rules</h3>
+<ul>
+<li><b>Choose λ by k-fold cross-validation:</b> pick λ_min (lowest CV error) or λ_1SE (the simplest model within 1 standard error). E.g. λ = 0, 0.1, 1, 10 → CV MSE 150, 85, <b>72</b>, 310 → λ = 1 (the U-shape).</li>
+<li><b>Standardise features first</b> ($x^{std}=(x-\mu)/\sigma$). Otherwise features with large units (rainfall 200–2000, fertiliser ₹5000–50000) have small coefficients that get crushed unfairly (e.g. Lasso wrongly dropping rainfall).</li>
+<li>Fit μ and σ on the <b>training set only</b> (else leakage). Order: split → fit μ, σ on train → standardise → choose λ by CV → fit → test once.</li>
+<li><b>Don't regularise the intercept</b>: it's the baseline ($\bar y$) and doesn't cause overfitting; penalising it pushes predictions towards 0.</li>
+</ul>
+<div class="box trap"><b>Traps:</b> "Ridge performs feature selection" → F. "Ridge coefficients become exactly 0 for large λ" → F (they only look like 0 after rounding). "Lasso always beats Ridge" → F. "Regularise the intercept" → F. "Larger λ is always better" → F. "Regularisation lowers both bias and variance" → F (bias rises slightly). A cost function using $\lambda\sum_{j=0}|\beta_j|$ called "Ridge" has two errors: it is an L1 penalty, and it includes the intercept (j = 0).</div>
+</section>
+
+<section class="topic" id="t13">
+<h2><span class="num">13</span>Time Series Analysis</h2>
+<p class="oneline"><b>In one line:</b> In time series, the <b>order of rows matters</b> because the past drives the future. Make the series <b>stationary</b> (differencing), then forecast using past values (<b>AR</b>) or past shocks (<b>MA</b>). Choose the orders with <b>PACF</b> / <b>ACF</b>.</p>
+
+<h3>Why time is special</h3>
+<ul>
+<li>Normal ML assumes <b>I.I.D.</b> rows (independent and identically distributed). Shuffling house listings changes nothing.</li>
+<li>Time series = data recorded at <b>successive, equally spaced</b> time intervals. Each row depends on earlier rows, so it is <b>not I.I.D.</b> Shuffling destroys the trend and dependencies.</li>
+<li><b>Standard K-fold CV is invalid</b> for time series: random folds can train on 2026 data to predict 2024, which leaks the future. Training data must come before test data in time.</li>
+</ul>
+
+<h3>Components (decomposition)</h3>
+<table>
+<tr><th>Component</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Trend</b></td><td>Long-term direction (up or down)</td><td>GDP growth over 30 years, global temperature rise</td></tr>
+<tr><td><b>Seasonality</b></td><td>Repeating cycles at fixed, known frequencies</td><td>Umbrella sales every monsoon, electricity peaking every afternoon</td></tr>
+<tr><td><b>Noise</b> (residual / random shock)</td><td>Random, unpredictable variation</td><td>A one-week factory fire, a one-day viral spike</td></tr>
+</table>
+<p>A good model leaves residuals that are <b>pure random noise</b>. A repeating pattern in the residuals means the model <b>failed</b> to capture the seasonality. Noise is defined by unpredictability, not by how long it lasts.</p>
+
+<h3>Stationarity</h3>
+<p>A stationary series has a <b>constant mean</b>, <b>constant variance</b>, and <b>constant autocovariance</b> (which depends only on the lag, not on the time). Non-stationary examples: a drifting mean (trend) or a widening spread (megaphone). Classical models need stationarity: if the rules keep changing, patterns learned from the past won't hold in the future.</p>
+
+<h3>Lags: the features of a time series</h3>
+<p>$y_t$ = today; $y_{t-1}$ = lag 1 (yesterday); $y_{t-k}$ = lag k. For daily data, $y_{t-7}$ = same day last week (weekly seasonality); for weekly data, last week is $y_{t-1}$.</p>
+
+<h3>Differencing (to remove trend)</h3>
+<div class="box formula">$$\Delta Y_t = Y_t - Y_{t-1}$$ We predict the <b>change</b> instead of the absolute value. First-order differencing removes the <b>trend</b>. It does <b>not</b> remove seasonality, which needs seasonal differencing (subtract the same season last year).</div>
+<div class="box example">Prices 100, 105, 110, 115, 122 → differences —, 5, 5, 5, 7, which hover around a constant mean (≈5.5), so the series is now stationary.<br>
+Sales 200, 220, 250, 245, 270, 300 → —, 20, 30, −5, 25, 30 (mean ≈ 20, no trend).</div>
+
+<h3>Auto Regression – AR(p)</h3>
+<div class="box formula">$$y_t = c + \phi_1y_{t-1}+\phi_2y_{t-2}+\dots+\phi_py_{t-p}+\varepsilon_t$$
+"Auto" = self: we regress the variable on its own past values (the lags act as features). c = constant, $\phi$ = weights, p = order (number of lags), $\varepsilon_t$ = white noise.<br>
+Intuition: <b>momentum</b>. High yesterday → high today.</div>
+<div class="box example">AR(1): c = 2, φ₁ = 0.9, $y_{t-1}$ = 50 → $\hat y_t$ = 2 + 45 = <b>47</b> (don't forget c; forgetting it gives 45).</div>
+<p>Choosing p: too large (p = 365) → overfitting (learning noise from months ago); too small → misses patterns. Use the <b>PACF</b>.</p>
+
+<h3>ACF &amp; PACF</h3>
+<div class="box formula"><b>ACF at lag k</b> (correlation of a series with its own lagged copy):
+$$\rho_k=\frac{\sum_{t=k+1}^{N}(y_t-\bar y)(y_{t-k}-\bar y)}{\sum_{t=1}^{N}(y_t-\bar y)^2}$$
+Near +1: momentum · near −1: mean-reverting · near 0: that lag is not useful.</div>
+<ul>
+<li><b>ACF</b> = <b>total</b> correlation (direct + indirect ripple effects). Today ~ yesterday ~ day before, so ACF at lag 2 is high even if lag 2 has no direct effect. For an AR process, the ACF <b>decays slowly</b>.</li>
+<li><b>PACF</b> = <b>direct</b> correlation of $y_t$ and $y_{t-k}$ after removing the intermediate lags. For AR(p), the PACF <b>cuts off sharply after lag p</b>.</li>
+<li><b>To pick p for AR:</b> count the significant PACF bars (outside the confidence band). E.g. PACF = 0.85, 0.42, 0.05, … → p = 2. A significant lag 7 in daily data means weekly seasonality.</li>
+</ul>
+<table>
+<tr><th></th><th>ACF</th><th>PACF</th></tr>
+<tr><td>Measures</td><td>Total (direct + indirect)</td><td>Direct only</td></tr>
+<tr><td>For an AR process</td><td>Tails off slowly</td><td>Cuts off after p</td></tr>
+<tr><td>Used to choose</td><td><b>q</b> of MA</td><td><b>p</b> of AR</td></tr>
+</table>
+
+<h3>Moving Average – MA(q)</h3>
+<div class="box formula">$$y_t = c + \varepsilon_t + \theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}+\dots+\theta_q\varepsilon_{t-q}$$
+$\varepsilon_t$ = <b>random shock</b> = forecast error = actual − predicted (an unpredictable external event, e.g. a sudden policy announcement).</div>
+<div class="box trap">The MA model is <b>NOT a rolling mean</b> (like a 50-day moving average). It uses <b>past forecast errors</b>, not past values.</div>
+<table>
+<tr><th></th><th>AR</th><th>MA</th></tr>
+<tr><td>Inputs</td><td>Past values $y_{t-1},\dots$</td><td>Past errors $\varepsilon_{t-1},\dots$</td></tr>
+<tr><td>Driven by</td><td>Signal / momentum of the past</td><td>Noise / shocks of the past</td></tr>
+<tr><td>Intuition</td><td>High yesterday → high today</td><td>A temporary bump fades over q steps</td></tr>
+<tr><td>Order</td><td>p (via PACF)</td><td>q (via ACF)</td></tr>
+</table>
+<p>Combining both gives ARMA / ARIMA (next step, beyond this lecture).</p>
+<div class="box summary"><b>Pipeline:</b> plot → check stationarity → difference if there is a trend → PACF → choose p → fit AR(p) → check that the residuals are pure noise (if there is a repeating pattern, add seasonal lags or change the model).</div>
+</section>
+
+<section class="topic" id="t14">
+<h2><span class="num">14</span>Maximum Likelihood Estimation &amp; Logistic Regression</h2>
+<p class="oneline"><b>In one line:</b> MLE chooses the parameters that make the <b>observed data most likely</b>. Logistic regression turns a linear score into a probability with the <b>sigmoid</b>, and MLE on that model gives the <b>Binary Cross-Entropy (BCE)</b> loss.</p>
+
+<h2 class="sub">Part A – Probability vs Likelihood vs MLE</h2>
+<table>
+<tr><th></th><th>Probability</th><th>Likelihood</th></tr>
+<tr><td>Fixed</td><td>Parameter (model)</td><td><b>Observed data</b></td></tr>
+<tr><td>Varies</td><td>Possible outcomes</td><td>Candidate parameters</td></tr>
+<tr><td>Notation</td><td>$P(D\mid\theta)$</td><td>$L(\theta; D)$</td></tr>
+<tr><td>Question</td><td>"If this model is true, how likely is this outcome?"</td><td>"Given this outcome, which parameter explains it best?"</td></tr>
+</table>
+<div class="box example"><b>Coin example:</b> p = 0.7, 10 tosses → $P(X=7)=\binom{10}{7}(0.7)^7(0.3)^3\approx 0.2668$ (probability).<br>
+Observed 7 heads → $L(p)=\binom{10}{7}p^7(1-p)^3$: L(0.5) = 0.117, L(0.8) = 0.201, <b>L(0.7) = 0.267 (max)</b>. With 6 heads, the peak moves to p = 0.6.<br>
+Ratio L(0.7)/L(0.5) = 2.28: the data support 0.7 about 2.28× as strongly. This is a plausibility ratio, not a posterior probability.</div>
+<div class="box formula">$$\hat\theta = \arg\max_\theta L(\theta;D)=\arg\max_\theta P(D\mid\theta)$$ MLE picks the parameter that makes the observed data most likely, <b>not</b> "the most probable parameter". Likelihood is <b>not</b> $P(\theta\mid D)$.</div>
+<div class="box deriv"><b>DERIVATION – MLE for a coin (k heads in n tosses)</b>
+<p>$L(p)=\binom nk p^k(1-p)^{n-k}$. Take logs: $\ell(p) = \text{const} + k\log p + (n-k)\log(1-p)$.</p>
+<p>$\dfrac{d\ell}{dp}=\dfrac kp-\dfrac{n-k}{1-p}=0 \Rightarrow k(1-p)=(n-k)p \Rightarrow \boxed{\hat p = k/n}$. For 7 of 10, $\hat p$ = 0.7 ✓</p></div>
+
+<h2 class="sub">Part B – Logistic Regression</h2>
+<p>Binary classification (placed = 1 / not placed = 0). <b>Why not just accuracy?</b> Two lines can both have 100% accuracy, and a hard 0/1 count can't say which supports the labels more confidently. We need a <b>soft score</b>.</p>
+<div class="box formula">
+<p><b>Linear score:</b> $z=\beta_0+\beta_1x_1+\beta_2x_2 = \tilde x^\top\tilde\beta$ (any real number, not a probability).</p>
+<p><b>Decision boundary:</b> the line z = 0. Changing β₀ shifts it; changing the weights rotates it. Multiplying all β by a positive constant keeps the boundary but rescales z (changing the confidence).</p>
+<p><b>Sigmoid:</b> $$\sigma(z)=\frac{1}{1+e^{-z}},\qquad 0&lt;\sigma(z)&lt;1$$</p>
+<p>$\hat p_i = P(y_i=1\mid x_i;\beta)=\sigma(z_i)$ and $P(y_i=0)=1-\hat p_i$. Equivalently, the <b>log-odds are linear</b>: $\log\frac{\hat p}{1-\hat p}=z$.</p></div>
+<table>
+<tr><th>z</th><th>−4</th><th>−2</th><th>0</th><th>2</th><th>4</th></tr>
+<tr><th>σ(z)</th><td>0.018</td><td>0.119</td><td>0.5 (on the boundary)</td><td>0.881</td><td>0.982</td></tr>
+</table>
+<p><b>Why not a step function?</b> z = 0.01 and z = 10 both give class 1, so confidence is lost. Ties remain, and the step is flat with a jump, so there are no smooth improvements for training. The sigmoid keeps the order, is smooth, and stays in (0, 1).</p>
+<div class="box example">β₀ = −5, β₁ = 0.4, β₂ = 0.6, x = (8, 7): z = −5 + 3.2 + 4.2 = <b>2.4</b> → $\hat p$ = σ(2.4) = <b>0.917</b> → class 1. Double all β: z = 4.8, $\hat p$ = 0.992 (same boundary, more confident).</div>
+
+<h2 class="sub">Part C – From likelihood to BCE</h2>
+<p><b>Assumptions:</b> binary target, $y_i\mid x_i\sim$ Bernoulli($\hat p_i$), observations conditionally <b>independent</b> (check this for time series!), log-odds linear in the features.</p>
+<div class="box deriv"><b>DERIVATION – BCE from MLE</b> (very important)
+<p><b>1. One observation (Bernoulli):</b> $$P(y_i\mid x_i;\beta)=\hat p_i^{\,y_i}(1-\hat p_i)^{1-y_i}$$ y = 1 gives $\hat p_i$; y = 0 gives $1-\hat p_i$. The exponents act as <b>selectors</b>.</p>
+<p><b>2. Whole dataset</b> (independent, so multiply): $$L(\beta)=\prod_{i=1}^n \hat p_i^{\,y_i}(1-\hat p_i)^{1-y_i},\qquad \hat\beta=\arg\max_\beta L(\beta)$$</p>
+<p><b>3. Take the log</b> (a product of many probabilities underflows, e.g. $0.5^{2000}\approx10^{-602}$; log is strictly increasing, so the maximiser stays the same and products become sums):
+$$\ell(\beta)=\sum_{i=1}^n\big[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\big]$$</p>
+<p><b>4. Negate and average</b> (max → min; dividing by n only rescales):
+$$\boxed{BCE(\beta)=-\frac1n\sum_{i=1}^n\big[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\big]}$$</p>
+<p>Per point: $-\log\hat p$ if y = 1; $-\log(1-\hat p)$ if y = 0.</p>
+<p><b>BCE = negative average Bernoulli log-likelihood.</b></p></div>
+
+<div class="box example"><b>Two models, both 100% accurate</b> (probability given to the actual class):
+<table><tr><th></th><th>P1 (y=1)</th><th>P2 (y=1)</th><th>P3 (y=0)</th><th>P4 (y=0)</th><th>L</th><th>ℓ = log L</th><th>BCE</th></tr>
+<tr><td>A</td><td>0.90</td><td>0.80</td><td>0.85</td><td>0.75</td><td>0.459</td><td>−0.779</td><td>0.195</td></tr>
+<tr><td>B</td><td>0.60</td><td>0.55</td><td>0.65</td><td>0.60</td><td>0.129</td><td>−2.050</td><td>0.513</td></tr></table>
+Model A is better: it gives more probability to what actually happened (higher L, lower BCE).</div>
+<h3>How BCE behaves</h3>
+<ul>
+<li>y = 1: $\hat p$ = 0.9 → 0.105; 0.6 → 0.511; 0.1 → <b>2.303</b>.</li>
+<li><b>Confidently wrong</b> predictions get a huge loss (→ ∞ as the probability of the true class → 0). A barely correct prediction still has positive loss (0.51 → 0.673 vs 0.95 → 0.051).</li>
+<li>Log-likelihood is ≤ 0; values closer to 0 are better (−20 beats −35).</li>
+<li>If a predicted probability is exactly 0 for the true class: L = 0, log → −∞, BCE → ∞. Implementations clip probabilities away from 0 and 1.</li>
+</ul>
+<h3>Training</h3>
+<ul>
+<li>BCE is <b>convex</b> in β (bowl-shaped, no bad local minima), but there is <b>no closed-form solution</b> (the sigmoid makes it non-linear). Use <b>iterative</b> optimisation (gradient descent, Topic 15). Convex ≠ closed form.</li>
+<li>Regularised version: $J(\beta)=BCE(\beta)+\lambda R(\beta)$ (L1 or L2).</li>
+</ul>
+<div class="box summary"><b>Story chain:</b> features x → $z=x^\top\beta$ → $\hat p=\sigma(z)$ → Bernoulli $\hat p^y(1-\hat p)^{1-y}$ → product L(β) → log ℓ(β) → BCE = −ℓ/n → minimise iteratively.</div>
+<div class="box trap"><b>Traps:</b> "Likelihood = P(parameter | data)" → F. "The sigmoid output is the final class" → F (it's a probability; a threshold gives the class). "A correct prediction gets zero loss" → F. "Same accuracy means same likelihood" → F. "Log can change the maximiser" → F. "Convex BCE means a closed form exists" → F.</div>
+</section>
+
+<section class="topic" id="t15">
+<h2><span class="num">15</span>Gradient Descent on Logistic Regression &amp; Multiclass Classification</h2>
+<p class="oneline"><b>In one line:</b> The gradient of BCE simplifies to <b>(prediction − target) × feature</b>, so we train with gradient descent. For more than 2 classes, use <b>One-vs-Rest</b> or <b>Softmax</b> with multiclass cross-entropy.</p>
+
+<h2 class="sub">Part A – The gradient of BCE</h2>
+<p>Logistic regression has no closed form, so we use GD: $\beta_j \leftarrow \beta_j-\alpha\,\partial J/\partial\beta_j$.</p>
+<p>Chain for one example: $\beta_j \to z_i \to \hat p_i \to L_i$. Here $L_i=-[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)]$ already contains the minus sign, so $J=\frac1n\sum L_i$.</p>
+<div class="box deriv"><b>DERIVATION – $\partial L/\partial\beta_j=(\hat p-y)x_j$</b> (very important)
+$$\frac{\partial L_i}{\partial\beta_j}=\frac{\partial L_i}{\partial\hat p_i}\cdot\frac{\partial\hat p_i}{\partial z_i}\cdot\frac{\partial z_i}{\partial\beta_j}$$
+<p><b>(1) Loss wrt probability:</b> $$\frac{\partial L_i}{\partial\hat p_i}=-\frac{y_i}{\hat p_i}+\frac{1-y_i}{1-\hat p_i}=\frac{\hat p_i-y_i}{\hat p_i(1-\hat p_i)}$$</p>
+<p><b>(2) Sigmoid derivative:</b> $$\frac{d}{dz}(1+e^{-z})^{-1}=\frac{e^{-z}}{(1+e^{-z})^2}=\sigma(z)\,[1-\sigma(z)]\ \Rightarrow\ \frac{\partial\hat p_i}{\partial z_i}=\hat p_i(1-\hat p_i)$$ It is largest at $\hat p$ = 0.5 and tiny near 0 or 1 (saturation).</p>
+<p><b>(3) Score derivative:</b> $z_i=\beta_0+\sum\beta_jx_{ij}\Rightarrow \partial z_i/\partial\beta_j=x_{ij}$ (and = 1 for the intercept, using $x_{i0}=1$).</p>
+<p><b>Multiply:</b> the $\hat p(1-\hat p)$ factors cancel:
+$$\boxed{\frac{\partial L_i}{\partial\beta_j}=(\hat p_i-y_i)\,x_{ij}}$$</p>
+<p><b>Whole dataset (batch):</b> $$\frac{\partial J}{\partial\beta_j}=\frac1n\sum_i(\hat p_i-y_i)x_{ij},\qquad \nabla_\beta J=\frac1nX^\top(\hat p-y),\qquad \beta\leftarrow\beta-\alpha\nabla_\beta J$$</p>
+<p>This has the same form as linear regression's gradient, but here $\hat p=\sigma(X\beta)$.</p></div>
+<ul>
+<li>The gradient is driven by the <b>error (ŷ − y)</b>. A badly predicted point pushes harder: y = 1, x = 4, $\hat p$ = 0.95 → −0.2; $\hat p$ = 0.20 → <b>−3.2</b>.</li>
+<li>The sign of x matters: y = 1, $\hat p$ = 0.3, x = −2 → gradient = (−0.7)(−2) = +1.4 → β <b>falls</b>, which raises $\beta x$ (x is negative) and so raises $\hat p$ ✓.</li>
+<li><b>Simultaneous update:</b> compute the full gradient at one β, then update all components. Don't update β₀ and then recompute before β₁.</li>
+<li>Symptoms: loss oscillates or NaN → lower α and use a stable loss. Very slow → standardise features and tune α. Loss never changes → check shapes and gradients. A zero gradient doesn't prove the code is correct.</li>
+<li>SGD and mini-batch use the same gradient formula on fewer samples.</li>
+</ul>
+<div class="box example"><b>Worked example (one batch update):</b> points (x = 1, y = 0), (x = 2, y = 1); β = (0, 0); α = 0.4
+<table><tr><th>i</th><th>x</th><th>y</th><th>z</th><th>$\hat p$</th><th>$\hat p-y$</th></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0.5</td><td>+0.5</td></tr>
+<tr><td>2</td><td>2</td><td>1</td><td>0</td><td>0.5</td><td>−0.5</td></tr></table>
+$\partial J/\partial\beta_0=(0.5-0.5)/2=0$; $\partial J/\partial\beta_1=(0.5\cdot1-0.5\cdot2)/2=-0.25$<br>
+β₀ = 0; β₁ = 0 − 0.4(−0.25) = <b>0.10</b>. New $\hat p$ = σ(0.1) = 0.525 and σ(0.2) = 0.550.<br>
+Average BCE: 0.693 → <b>0.671</b> (it falls). Point 1 got slightly worse, but point 2 improved more.</div>
+
+<h2 class="sub">Part B – Multiclass (K ≥ 3 mutually exclusive classes)</h2>
+<p><b>Binary</b>: one of 2 (spam / not). <b>Multiclass</b>: exactly one of K (mild / moderate / severe). <b>Multilabel</b>: several at once (an image with a car AND a person).</p>
+<h3>1) One-vs-Rest (OVR)</h3>
+<ul>
+<li>Train <b>K separate binary</b> logistic models ("class k vs all others"). Make the binary targets, e.g. classes (Y, O, N, Y, N) → Model Y: (1,0,0,1,0), Model O: (0,1,0,0,0), Model N: (0,0,1,0,1).</li>
+<li>Parameters = <b>K(d+1)</b> (e.g. K = 6, d = 4 → 30).</li>
+<li>Predict with the <b>argmax</b> of the K sigmoid outputs. The outputs <b>do not sum to 1</b> (e.g. 0.6, 0.3, 0.5 → sum 1.4 → choose Yes). Dividing by the sum (0.429, 0.214, 0.357) keeps the same argmax.</li>
+<li>✓ reuses binary classifiers, class-specific diagnostics. ✗ K separate fits, the classes don't compete, outputs aren't a distribution.</li>
+</ul>
+<h3>2) Softmax (multinomial) regression</h3>
+<div class="box formula">Each class gets a logit $z_{ik}=\beta_k^\top x_i$:
+$$\hat p_{ik}=\frac{e^{z_{ik}}}{\sum_{j=1}^K e^{z_{ij}}},\qquad\sum_k\hat p_{ik}=1$$
+<b>Multiclass cross-entropy</b> (one-hot $y_{ik}$):
+$$L_i=-\sum_{k=1}^K y_{ik}\log\hat p_{ik}=-\log(\hat p_{i,\text{true}}),\qquad J=-\frac1n\sum_i\sum_k y_{ik}\log\hat p_{ik}$$
+This is the negative average log-likelihood of a categorical distribution (the multiclass version of BCE).</div>
+<ul><li>All probabilities are positive and sum to 1. Adding the same constant to all logits changes nothing. Parameters = (d+1)K.</li>
+<li>Linear logits still give <b>linear</b> boundaries; softmax doesn't automatically curve them.</li></ul>
+<div class="box example"><b>Softmax example:</b> logits (2, 1, 0) → e^z = 7.389, 2.718, 1 (sum 11.107) → <b>0.665, 0.245, 0.090</b>.<br>
+If the true class is No: loss = −ln 0.245 = <b>1.407</b>. If the true class is Yes: −ln 0.665 = 0.408.</div>
+<table>
+<tr><th></th><th>One-vs-Rest</th><th>Softmax</th></tr>
+<tr><td>Training</td><td>K independent binary models</td><td>One joint K-class objective</td></tr>
+<tr><td>Outputs</td><td>K independent sigmoids</td><td>K coupled probabilities</td></tr>
+<tr><td>Sum to 1?</td><td>Not automatically</td><td>Yes</td></tr>
+<tr><td>Classes compete?</td><td>No</td><td>Yes (shared denominator)</td></tr>
+<tr><td>Use when</td><td>Binary-only estimator, class-specific weighting</td><td>Mutually exclusive classes, need a proper distribution</td></tr>
+</table>
+<p>Neither one fixes class imbalance automatically (use class weights, sampling, suitable metrics, thresholds).</p>
+
+<h2 class="sub">Part C – Assumptions, odds &amp; non-linear boundaries</h2>
+<p><b>Assumptions:</b> (1) the target matches the model (binary / one exclusive class), (2) independent observations, (3) <b>linear relationship between predictors and log-odds</b>, (4) no severe multicollinearity.</p>
+<div class="box formula">$$\text{odds}=\frac{p}{1-p},\qquad\text{logit}(p)=\log\frac{p}{1-p}=\beta^\top x$$
+A +1 unit increase in $x_j$ adds $\beta_j$ to the log-odds, i.e. <b>multiplies the odds by $e^{\beta_j}$</b> (not a fixed change in probability).</div>
+<div class="box example">p = 0.8 → odds = 4, log-odds = ln 4 = 1.386. β = ln 1.5 → odds × 1.5 (a 50% increase in odds).</div>
+<ul>
+<li><b>Curved boundaries:</b> add polynomial features: $z=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_1^2+\beta_4x_1x_2+\beta_5x_2^2$. It is still linear in β, still classification (sigmoid/softmax), not "polynomial regression".</li>
+<li>Control the extra flexibility with <b>L2</b> (smooth shrinkage, stability) or <b>L1</b> (sparse, exact zeros); don't penalise the intercept; scale the features.</li>
+<li>Violations: repeated measurements from the same student → independence. Near-linear combinations → multicollinearity. Curved log-odds → add transforms or polynomial features.</li>
+</ul>
+<div class="box trap"><b>Traps:</b> "OVR probabilities sum to 1" → F. "Probability is linear in x" → F (log-odds are). "Softmax gives curved boundaries automatically" → F. "Update one weight, then compute the next derivative" → F.</div>
+</section>
+
+<section class="topic" id="t16">
+<h2><span class="num">16</span>Decision Trees – CART Algorithm</h2>
+<p class="oneline"><b>In one line:</b> A decision tree is a learned chain of <b>if–else questions</b>. <b>CART</b> picks each question by trying every feature/threshold and choosing the split with the <b>lowest weighted impurity</b> (Gini for classification, MSE for regression).</p>
+
+<h3>The idea</h3>
+<p>Example: IF Attendance &gt; 75% → THEN ask Hours &gt; 3.5? → Placed; otherwise Not Placed. A later question applies <b>only inside its own branch</b>. Each split is <b>axis-parallel</b>, so the feature space becomes <b>rectangular regions</b>. New student (7 h, 82%): 82 &gt; 75 → 7 &gt; 3.5 → Placed.</p>
+<ul>
+<li><b>Root</b> (first question, depth 0) · <b>decision/internal node</b> (asks a question) · <b>branch</b> (Yes/No answer) · <b>leaf</b> (prediction) · parent/child · subtree · <b>depth</b> = number of edges from the root.</li>
+<li>Classification leaf → <b>majority class</b>. Regression leaf → <b>mean</b> of the targets.</li>
+<li>Trees are <b>non-parametric</b>: there is no fixed coefficient vector or fixed shape.</li>
+<li>A "Yes" branch is an answer to an <i>input question</i>; it does NOT mean target = 1.</li>
+</ul>
+
+<h3>CART (Classification And Regression Trees)</h3>
+<ol>
+<li>A node needs a <b>feature</b> and a <b>value</b> (e.g. Field = Science, Grade &gt; 85.5). CART makes <b>binary</b> splits.</li>
+<li>Candidates: for a <b>categorical</b> feature, "= category?"; for a <b>numerical</b> feature, sort the distinct values and use the <b>midpoints</b> between adjacent values as thresholds.</li>
+<li>For every candidate, split the rows into Yes/No and compute the <b>weighted child impurity</b>:
+$$J=\frac{n_Y}{n}H(D_Y)+\frac{n_N}{n}H(D_N)$$</li>
+<li>Choose the candidate with the <b>lowest J</b> (= the biggest impurity decrease Δ = parent − J).</li>
+<li><b>Recurse</b> inside each child using <b>only the rows that reached it</b>. Stop when a node is pure (or a limit is hit).</li>
+</ol>
+
+<div class="box formula"><b>Gini impurity (classification)</b>
+$$G(D)=1-\sum_{k=1}^K p_k^2$$
+Pure node → 0. Maximum = $1-1/K$ (0.5 for 2 classes; 5 equal classes → 0.8).<br>
+<b>Meaning:</b> the probability that two labels drawn at random (with replacement) are <b>different</b>. 3 oranges + 2 apples: P(match) = (3/5)² + (2/5)² = 13/25, so G = 12/25 = 0.48.</div>
+<div class="box trap">Gini ≠ the majority-class error rate. With 6 E and 4 U, Gini = 0.48 but the majority-prediction error is 4/10 = 0.4.</div>
+
+<div class="box example"><b>Worked example – employment data</b> (10 rows: 6 E, 4 U)
+<p>Parent: $G=1-(0.6)^2-(0.4)^2=0.48$.</p>
+<table>
+<tr><th>Candidate</th><th>Yes child</th><th>No child</th><th>Weighted Gini J</th></tr>
+<tr><td>Field = Science</td><td>4E/1U → G = 0.32</td><td>2E/3U → G = 0.48</td><td>0.5(0.32)+0.5(0.48) = 0.400</td></tr>
+<tr><td><b>Degree = UG</b></td><td>1E/3U → G = 3/8 = 0.375</td><td>5E/1U → G = 5/18 = 0.278</td><td>0.4(0.375)+0.6(0.278) = <b>0.3167</b> ✓</td></tr>
+<tr><td>Degree = PhD</td><td colspan="2">—</td><td>0.3429</td></tr>
+<tr><td>Degree = PG</td><td colspan="2">—</td><td>0.4762</td></tr>
+<tr><td>Grade &gt; 85.5</td><td>5E/4U → 40/81 = 0.494</td><td>1E/0U → 0</td><td>0.9(0.494) = 0.444</td></tr>
+<tr><td>Grade &gt; 87 (best grade)</td><td>4E/4U → 0.5</td><td>2E → 0</td><td>0.8(0.5) = 0.400</td></tr>
+</table>
+<p>Grade thresholds: sorted grades 85, 86, 88, 89, 90, 92, 93, 94, 95, 98 give midpoints 85.5, 87, 88.5, 89.5, 91, 92.5, 93.5, 94.5, 96.5 (9 candidates).</p>
+<p><b>Root = Degree = UG</b> (lowest J). Recursing gives a tree with 5 pure leaves and depth 3 (UG → Field = Science → Grade ≤ 88.5; non-UG → Grade ≤ 96.5).</p>
+<p>Note: Field = Arts gives the same split as Field = Science (just reversed), so it has the same J.</p></div>
+
+<div class="box trap"><b>A pure child doesn't make a split best.</b> Candidate A: children of 1 row (pure) and 9 rows (G = 40/81) → J = 0.444. Candidate B: children of 4 (G = 3/8) and 6 (G = 5/18) → J = 0.3167. <b>Choose B.</b> Always weight by child size, never take a plain average.</div>
+
+<h3>CART for regression</h3>
+<div class="box formula">Impurity = MSE around the node's own mean:
+$$\bar y=\frac1n\sum y_i,\qquad MSE=\frac1n\sum(y_i-\bar y)^2,\qquad J=\frac{n_Y}{n}MSE_Y+\frac{n_N}{n}MSE_N$$
+Leaf prediction = <b>mean</b> of its targets, because the mean minimises $\frac1n\sum(y_i-c)^2$: setting the derivative $\frac2n(nc-\sum y_i)=0$ gives $c=\bar y$.</div>
+<div class="box example"><b>Worked example:</b> scores 59, 82, 81, 60, 73, 85, 61, 78 (parent mean 72.375, MSE 102.48)
+<p><b>Subject = Math?</b> Yes: [59, 60] → mean 59.5, MSE 0.25. No: [82, 81, 73, 85, 61, 78] → mean 76.67, MSE 62.89.<br>
+J = (2/8)(0.25) + (6/8)(62.89) = <b>47.23</b> ← best (vs Hours ≤ 3.5: 67.6; Grade = Junior: 94.2). Root = Subject.</p>
+<p>Hours thresholds: distinct values 1, 3, 4, 6, 9 → midpoints 2, 3.5, 5, 7.5. Rows with equal Hours (= 4) can never be separated by an Hours threshold.</p></div>
+<div class="box example"><b>Small practice tree:</b> Hours (1–6), Mentor, Selected = [0, 1, 0, 1, 0, 0]. Parent G = 4/9.<br>
+Mentor = Yes: rows B, D, E (1, 1, 0) → G = 4/9; Mentor = No: A, C, F all 0 → G = 0 → J = (1/2)(4/9) = <b>2/9</b> (best; Hours ≤ 4.5 gives 1/3, Hours ≤ 1.5 gives 2/5).<br>
+Inside Mentor = Yes: Hours ≤ 4.5 gives two pure children (J = 0). Final tree: 3 leaves, depth 2.</div>
+
+<table>
+<tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Readable if–else rules<br>Handles both classification and regression<br>Captures non-linear rules and interactions<br>Little scaling needed (no standardisation)<br>Fast prediction (one root-to-leaf path)</td><td>Deep trees <b>overfit</b> (memorise noise)<br><b>Unstable</b>: small data changes can change the splits<br>May favour dominant classes<br>Implementation-specific encoding and missing-value handling</td></tr>
+</table>
+<div class="box trap"><b>Traps:</b> Coding the target as 0/1 doesn't make it regression. Zero training error ≠ good on unseen data. Two rows in the same regression leaf get the same prediction. Unseen extreme x values still get a leaf's constant (trees don't extrapolate).</div>
+</section>
+
+<section class="topic" id="t17">
+<h2><span class="num">17</span>Decision Trees – ID3 Algorithm &amp; Pruning</h2>
+<p class="oneline"><b>In one line:</b> <b>ID3</b> builds a classification tree by choosing the feature with the <b>largest information gain</b> (based on entropy), making one branch per category. <b>Pruning</b> keeps trees from overfitting, either by stopping early (pre-pruning) or by cutting back afterwards (post-pruning).</p>
+
+<h2 class="sub">Part A – ID3 (Iterative Dichotomiser 3)</h2>
+<ul>
+<li><b>Classification only</b>, with <b>categorical features only</b> (basic ID3 can't split numerical features like Grade directly; its extension C4.5 can).</li>
+<li>One branch for <b>each category value</b> (multi-way split: Degree → UG / PG / PhD), unlike CART's binary "UG vs not UG".</li>
+<li>Leaf = majority class (with a tie rule). Basic ID3 has no pruning step.</li>
+</ul>
+<div class="box formula">
+<p><b>Entropy</b> (in bits, using log base 2): $$H(D)=-\sum_k p_k\log_2p_k$$ Pure node → 0. A 50/50 split (2 classes) → 1 (the maximum for 2 classes). A class with p = 0 contributes 0.</p>
+<p><b>Information gain:</b> $$IG(D,A)=H(D)-\sum_v\frac{|D_v|}{|D|}H(D_v)$$ = parent entropy − weighted child entropy. <b>Choose the largest IG.</b> If every child is pure, IG = parent entropy.</p></div>
+<div class="box example"><b>Worked example – employment data</b> (6 E, 4 U)
+<p>$H(D)=-0.6\log_2 0.6-0.4\log_2 0.4=\mathbf{0.9710}$</p>
+<table>
+<tr><th>Degree</th><th>E/U</th><th>Entropy</th><th>Weight × H</th></tr>
+<tr><td>UG (4 rows)</td><td>1/3</td><td>0.8113</td><td>0.4 × 0.8113 = 0.3245</td></tr>
+<tr><td>PG (3 rows)</td><td>2/1</td><td>0.9183</td><td>0.3 × 0.9183 = 0.2755</td></tr>
+<tr><td>PhD (3 rows)</td><td>3/0</td><td>0</td><td>0</td></tr>
+<tr><td colspan="3"><b>Weighted child entropy</b></td><td><b>0.6000</b> → IG = 0.9710 − 0.6 = <b>0.3710</b></td></tr>
+</table>
+<p>Field: Science 4E/1U (H = 0.7219), Arts 2E/3U (H = 0.9710) → weighted 0.8464 → IG = <b>0.1245</b>.</p>
+<p><b>Root = Degree</b> (larger IG). PhD is pure (E). Recurse: in UG, split by Field (IG = 0.8113 − 0.5 = 0.3113); in PG, split by Field (IG = 0.9183 − 0.6667 = 0.2516).</p>
+<p>Final tree: 5 leaves, depth 2, training accuracy 8/10. Rows 0 &amp; 6 (both UG, Science) have <b>different labels</b>, so no tree using only these features can separate them.</p>
+<p>Small example: E, U, U → H = −(1/3)log₂(1/3) − (2/3)log₂(2/3) = 0.9183.</p></div>
+<div class="box trap"><b>Weighting mistake:</b> a 10-row parent (H = 0.971) splits into 2E (H = 0) and 4E/4U (H = 1). Correct weighted entropy = 0.2(0) + 0.8(1) = 0.8, so IG = <b>0.171</b>. The unweighted average (0+1)/2 = 0.5 wrongly gives 0.471. Always weight by child size.</div>
+
+<table>
+<tr><th>Property</th><th>CART</th><th>Basic ID3</th></tr>
+<tr><td>Task</td><td>Classification + regression</td><td>Classification only</td></tr>
+<tr><td>Split criterion</td><td>Lowest weighted Gini (MSE for regression)</td><td>Largest information gain (entropy)</td></tr>
+<tr><td>Branches</td><td>Always <b>binary</b></td><td><b>One per category</b> (multi-way)</td></tr>
+<tr><td>Numerical features</td><td>Yes (thresholds)</td><td>No (not directly)</td></tr>
+<tr><td>Leaf</td><td>Majority class / mean</td><td>Majority class</td></tr>
+<tr><td>Pruning</td><td>Growth limits, cost-complexity</td><td>None in the basic version</td></tr>
+</table>
+<p>Using the entropy criterion in scikit-learn still builds <b>binary CART</b> trees; it is not ID3.</p>
+
+<h2 class="sub">Part B – Overfitting &amp; underfitting in trees</h2>
+<ul>
+<li><b>Underfit:</b> stopping too early (one leaf → 60% accuracy) misses useful questions.</li>
+<li><b>Overfit:</b> growing until leaves hold 1–2 rows memorises exceptions; training error falls while validation error rises.</li>
+<li>Extra splits can reduce entropy <b>without</b> increasing training accuracy.</li>
+<li>Pick the size with <b>validation</b> data. E.g. depth 1: 40%/42% error (underfit); <b>depth 3: 15%/17% (choose)</b>; depth 8: 0%/29% (overfit).</li>
+</ul>
+
+<h2 class="sub">Part C – Pre-pruning (limits while growing)</h2>
+<table>
+<tr><th>Setting</th><th>What it checks</th></tr>
+<tr><td><b>max_depth</b></td><td>Maximum edges from root to leaf (root = depth 0). A leaf at max depth can't split.</td></tr>
+<tr><td><b>min_samples_split</b></td><td>Minimum rows a <b>parent</b> needs before a split is tried</td></tr>
+<tr><td><b>min_samples_leaf</b></td><td>Minimum rows in <b>each child</b>; a split creating a smaller child is rejected</td></tr>
+<tr><td><b>max_leaf_nodes</b></td><td>Total number of leaves in the tree (each binary split adds +1 leaf)</td></tr>
+<tr><td><b>min_impurity_decrease</b></td><td>A split must reduce (weighted) impurity by at least this amount</td></tr>
+<tr><td>max_features <i>(not pruning)</i></td><td>Number of features considered per split. It changes the candidates and regularises, but doesn't limit depth or leaves.</td></tr>
+</table>
+<div class="box example">Parent 6 rows → children 1 &amp; 5, min_split = 4, min_leaf = 2 → <b>reject</b> (child too small). Children 3 &amp; 3 → <b>allow</b>. 4 leaves with max 5 → one more split allowed (4 − 1 + 2 = 5).</div>
+<p>✓ Saves time, gives smaller readable trees. ✗ May stop too early and underfit. Tune the limits with validation.</p>
+
+<h2 class="sub">Part D – Post-pruning (grow fully, then cut)</h2>
+<h3>1) Cost-complexity pruning</h3>
+<div class="box formula">$$\text{Cost}(T)=R(T)+\alpha\,L(T)$$ R(T) = training score (impurity; smaller is better), L(T) = number of leaves, α ≥ 0 = penalty per leaf. For a given α, choose the tree with the lowest cost. <b>Larger α → smaller tree</b> (too large → only the root → underfit).</div>
+<div class="box example">
+<table><tr><th>Tree</th><th>Leaves</th><th>R</th><th>α = 0.005</th><th>α = 0.010</th><th>α = 0.020</th></tr>
+<tr><td>T8</td><td>8</td><td>.10</td><td><b>.140</b></td><td>.180</td><td>.260</td></tr>
+<tr><td>T5</td><td>5</td><td>.12</td><td>.145</td><td>.170</td><td>.220</td></tr>
+<tr><td>T2</td><td>2</td><td>.15</td><td>.160</td><td><b>.170</b> (tie → fewer leaves)</td><td><b>.190</b></td></tr>
+<tr><td>T1</td><td>1</td><td>.20</td><td>.205</td><td>.210</td><td>.220</td></tr></table>
+T5 and T2 tie when .12 + 5α = .15 + 2α → α = 0.01.</div>
+<p><b>Weakest-link pruning</b> (which branch to cut first):
+$$\alpha_{eff}=\frac{\text{score as one leaf}-\text{current branch score}}{\text{current leaves}-1}$$
+Remove the branch with the <b>smallest</b> α_eff first. E.g. A: (.08−.02)/3 = .020; B: (.06−.05)/1 = .010 → remove <b>B</b>. Then recompute. Choose the final α by <b>validation accuracy</b>, never the test set.</p>
+<h3>2) Reduced-error pruning</h3>
+<ol><li>Start from the grown tree and a separate validation set; check deeper branches first.</li>
+<li>Replace a branch with a leaf predicting the <b>training</b> majority at that node.</li>
+<li>Re-score on validation. If accuracy is the <b>same or higher → keep</b>; if lower → undo.</li>
+<li>Always compare against the <b>current kept</b> tree.</li></ol>
+<div class="box example">17/20 (85%) → prune A → 17 (keep, tie) → prune B → 16 (undo) → C → 18 (keep) → D → 17 (undo, worse than the current 18).<br>
+Node with 3E/1U in training → replacement leaf = E (training majority, <b>not</b> validation majority).</div>
+<table>
+<tr><th>Method</th><th>When</th><th>How it decides</th></tr>
+<tr><td>Pre-pruning</td><td>During growth</td><td>Limits (depth, leaf size, …)</td></tr>
+<tr><td>Cost-complexity</td><td>After growth</td><td>Training score + α × leaves; α chosen by validation</td></tr>
+<tr><td>Reduced-error</td><td>After growth</td><td>Keep a cut if validation accuracy doesn't fall</td></tr>
+</table>
+<div class="box trap"><b>Traps:</b> "Basic ID3 accepts numerical features directly" → F. "Every extra split improves training accuracy" → F. "Pruning always improves validation accuracy" → F. "Swapping class names changes entropy" → F. "The best training score means the best validation score" → F. Tuning α on the <b>test</b> set = leakage (use train → validation → test once).</div>
+</section>
+
+<section class="topic" id="t18">
+<h2><span class="num">18</span>Ensemble Techniques – Voting, Stacking, Bagging, Random Forest, Extra Trees</h2>
+<p class="oneline"><b>In one line:</b> An <b>ensemble</b> combines predictions from several models (the "wisdom of the crowd"). It works best when the members are <b>useful</b> and make <b>different mistakes</b>.</p>
+<p>Each member is a <b>base model</b>. The goals are better predictions, lower bias and variance, and robustness (one model's mistake matters less). These are goals, not guarantees, so always check.</p>
+
+<h3>1) Voting – combine with a fixed rule</h3>
+<ul><li><b>Hard (majority) voting:</b> count the class labels.</li><li><b>Soft voting:</b> average the class probabilities and pick the highest.</li></ul>
+<div class="box example">P(class 1) from 3 models: 0.80, 0.45, 0.40 (threshold 0.5).<br>
+Labels 1, 0, 0 → majority vote = <b>0</b>.<br>
+Average = (0.80 + 0.45 + 0.40)/3 = 0.55 → soft vote = <b>1</b>.<br>
+They can disagree because labels lose <b>how strongly</b> each model believes. If Model 1 becomes 0.60: labels are unchanged (vote 0), but the average = 0.4833 → 0. Neither rule is always better.</div>
+
+<h3>2) Stacking – learn how to combine</h3>
+<p>The base models' predictions become the <b>inputs</b> of a second model, the <b>meta-model</b> (e.g. SVM + Logistic + Tree → KNN as meta-model). The final answer depends on the trained meta-model, not on a simple majority.</p>
+<div class="box key"><b>Avoid leakage with out-of-fold (OOF) predictions:</b>
+<ol><li>Use K-fold CV: train each base model on the other folds and predict the held-out fold, so every training row gets a prediction from a model that <b>didn't see it</b>.</li>
+<li>Train the meta-model on these OOF predictions plus the true targets.</li>
+<li>Refit the base models on the full training data.</li>
+<li>For a new case: base predictions → meta-model → final.</li></ol>
+Training the meta-model on in-sample predictions makes the base models look too reliable (leakage).</div>
+<p><b>Voting vs stacking:</b> voting uses a rule <i>we choose</i>; stacking uses a model that <i>learns</i> the final step.</p>
+
+<h3>3) Bagging = Bootstrap AGGregatING</h3>
+<ul>
+<li><b>Bootstrap sample:</b> draw rows <b>with replacement</b>. Some rows repeat and some are left out. Each draw copies the whole row including its target; no new data is created. E.g. from A–E: {A, A, B, C, C} leaves out D and E.</li>
+<li>Train the <b>same type</b> of model (usually deep trees) on each bootstrap sample. The models train <b>independently, in parallel</b>, and every model can use <b>all features</b>.</li>
+<li><b>Combine:</b> majority vote (classification) or mean (regression). E.g. 68, 72, 76 → 72.</li>
+<li><b>Main benefit: reduces variance</b>. Deep trees are low-bias but unstable (high variance), and averaging steadies them.</li>
+<li>Example: 10,000 rows, 100 samples × 1,000 draws = 100,000 <b>draws</b>, but still only 10,000 distinct rows.</li>
+</ul>
+<div class="box trap">Ten identical copies of a tree add <b>no new opinion</b>. Bagging combines <b>predictions</b>, not tree branches. Shuffling ≠ bootstrapping (shuffling only changes the order).</div>
+
+<h3>4) Random Forest = bagged trees + random features at each split</h3>
+<div class="box key"><b>Two random choices:</b><br>
+① <b>Per tree:</b> bootstrap rows (as in bagging).<br>
+② <b>Per split (node):</b> pick a random subset of <b>m</b> features out of p (without replacement within the group), then choose the best split <i>among those</i> using Gini. A <b>fresh</b> subset is drawn at every node, so a feature left out earlier can appear later.</div>
+<p><b>Why?</b> If one strong feature (e.g. credit score) exists, all bagged trees pick it at the top and become <b>correlated</b>, so they make the <b>same mistakes</b>. Hiding it sometimes forces different rules, which <b>decorrelates</b> the trees.</p>
+<div class="box example">Errors +4 and −4 → average 0 (they cancel). Errors +4 and +4 → average 4 (a shared error stays). Averaging helps only when the mistakes differ.<br>
+Node offered {f2, f4} with scores f1 = 0.05, f2 = 0.24, f4 = 0.18 → choose <b>f4</b> (f1 is not offered).</div>
+<table>
+<tr><th>Hyperparameter</th><th>Meaning</th></tr>
+<tr><td><b>n_estimators</b></td><td>Number of trees (more = steadier but slower)</td></tr>
+<tr><td><b>max_features</b></td><td>Features tried per split. Smaller → more diverse but weaker trees; larger → stronger but more correlated trees.</td></tr>
+<tr><td><b>bootstrap</b></td><td>Sample rows with replacement? (False → every tree uses all rows; feature randomness still makes the trees differ)</td></tr>
+<tr><td><b>max_samples</b></td><td>Draws per tree, e.g. 0.1 × 10,000 = 1,000</td></tr>
+<tr><td>Tree settings</td><td>max_depth, min_samples_split/leaf, max_leaf_nodes, min_impurity_decrease, criterion, ccp_alpha, class_weight (for imbalance) apply to <b>each</b> tree</td></tr>
+<tr><td>n_jobs, oob_score</td><td>Parallel workers (−1 = all CPUs); request an OOB estimate</td></tr>
+</table>
+
+<h3>5) Out-of-Bag (OOB) evaluation</h3>
+<p>A row is <b>OOB for a tree</b> if it was <b>not</b> in that tree's bootstrap sample. This gives free internal validation without a separate validation set.</p>
+<ol><li>For each original row, collect predictions <b>only from trees that didn't train on it</b>.</li>
+<li>Combine them (vote or mean) into <b>one</b> OOB prediction per row.</li>
+<li>OOB accuracy = correct rows ÷ number of rows (each row counted <b>once</b>).</li></ol>
+<div class="box example">Tree 1: {A, A, B, C, C}, Tree 2: {B, B, D, D, E}, Tree 3: {A, C, C, D, D}.<br>
+OOB trees: A → T2; B → T3; C → T2; D → T1; E → T1 &amp; T3.<br>
+OOB predictions 1, 0, 1, 1, (0, 0 → 0) vs targets 1, 0, 0, 1, 0 → only C wrong → <b>4/5 = 80%</b>.<br>
+✗ Counting votes (5/6 = 83.3%) is wrong because it counts E twice. A row present in <b>every</b> sample has no OOB prediction (NaN), so use enough trees.</div>
+
+<h3>6) Extra Trees (Extremely Randomized Trees)</h3>
+<table>
+<tr><th></th><th>Random Forest</th><th>Extra Trees</th></tr>
+<tr><td>Features per node</td><td>Random subset</td><td>Random subset</td></tr>
+<tr><td>Split point</td><td><b>Searches</b> for the best threshold</td><td><b>Random</b> threshold per feature, then keeps the best of those random proposals</td></tr>
+<tr><td>Bootstrap (sklearn default)</td><td>True</td><td>False (uses all rows)</td></tr>
+</table>
+<p>Extra Trees still <b>compares</b> the random proposals; it doesn't just take the first one. E.g. random proposals f1 = 0.27, f2 = 0.20 → choose f2.</p>
+
+<h3>7) Random Forest: pros and cons</h3>
+<table><tr><th>✓ Advantages</th><th>✗ Limitations</th></tr>
+<tr><td>Less overfitting than a single tree<br>Handles large datasets<br>No feature scaling needed<br>Parallel training<br>Non-parametric<br>Feature importance (impurity-based, or permutation: shuffle a feature on held-out data and measure the score drop)</td>
+<td>Black box (hard to explain)<br>Imbalanced classes: high accuracy can hide poor minority recall (990/10 → 99% accuracy, 0% defaults caught)<br>Costly on sparse, high-dimensional data<br>Tuning takes time<br><b>Cannot extrapolate</b> in regression (predictions stay within the training target range)</td></tr></table>
+<div class="box trap">Importance ≠ causation. Impurity importance favours features with many distinct values. max_features = 1 does not make the row samples unique, and bootstrap = False does not make the trees identical.</div>
+<div class="box summary"><b>Remember:</b> Voting = rule. Stacking = learned combiner. Bagging = bootstrap rows + same model → reduces variance. RF = bagging + random features at each split → decorrelated trees. OOB = score each row using only the trees that didn't see it. Extra Trees = random split points too.</div>
+</section>
+
+<section class="topic" id="t19">
+<h2><span class="num">19</span>Boosting – Gradient Boosting</h2>
+<p class="oneline"><b>In one line:</b> Boosting builds the model <b>step by step</b>. Each new small tree learns <b>what is still wrong</b> (the residuals) of the current model, and a fraction of its correction is <b>added</b>.</p>
+
+<h3>Core idea</h3>
+<ul>
+<li>Weak learners: <b>small/shallow trees</b> (a one-split tree is a <b>stump</b>).</li>
+<li>Trees are trained <b>sequentially</b>: Tree 2 needs Tree 1's predictions to know what is still wrong, so there is <b>no parallel training</b>.</li>
+<li>Additive model: pieces are <b>added</b>, not averaged or voted.</li>
+<li>Learning rate α (shrinkage) adds only part of each correction. Smaller α needs more trees. Tune α and the number of trees together on validation data, and use <b>early stopping</b> (too many trees → overfit).</li>
+</ul>
+<div class="box formula">
+$$F_0=\text{constant},\qquad F_m(x)=F_{m-1}(x)+\alpha\,T_m(x),\qquad F_M(x)=F_0(x)+\alpha\sum_{m=1}^{M}T_m(x)$$
+Notes version: $F_m=F_{m-1}+\alpha\gamma_m h_m(x)$, where $h_m$ is the tree and $\gamma_m$ its weight. Never drop $F_0$.</div>
+
+<h3>Algorithm (regression, MSE loss)</h3>
+<ol>
+<li><b>Start:</b> $F_0$ = <b>mean of y</b> (the constant that minimises MSE).</li>
+<li><b>Residuals:</b> $r_i = y_i - F_{m-1}(x_i)$.</li>
+<li><b>Fit a regression tree</b> on the <b>same features X</b> but with the <b>residuals as the target</b>. Leaf value = mean residual in that leaf.</li>
+<li><b>Update:</b> $F_m = F_{m-1} + \alpha T_m$.</li>
+<li>Repeat from step 2 with the <b>new</b> residuals.</li>
+</ol>
+<div class="box example"><b>Worked example</b> (α = 0.5). Y = 10, 12, 14, 16, 20, 22, 24, 26 (X1 = 1…8; X2 = 0 for rows 1–4, 1 for rows 5–8).
+<p><b>F₀</b> = 144/8 = <b>18</b>. Residuals r⁽⁰⁾ = −8, −6, −4, −2, +2, +4, +6, +8.</p>
+<p><b>Tree 1</b> (X2 ≤ 0.5): left mean = (−8−6−4−2)/4 = <b>−5</b>, right mean = <b>+5</b>.<br>
+F₁ = 18 + 0.5(−5) = <b>15.5</b> (rows 1–4) and 18 + 0.5(5) = <b>20.5</b> (rows 5–8).</p>
+<p>New residuals r⁽¹⁾ = Y − F₁ = −5.5, −3.5, −1.5, +0.5, −0.5, +1.5, +3.5, +5.5.</p>
+<p><b>Tree 2</b> (X1 ≤ 3.5): left = (−5.5−3.5−1.5)/3 = <b>−3.5</b>; right = (0.5−0.5+1.5+3.5+5.5)/5 = <b>+2.1</b>.<br>
+F₂ = F₁ + 0.5·T₂ → 15.5 − 1.75 = <b>13.75</b> (rows 1–3); 15.5 + 1.05 = <b>16.55</b> (row 4); 20.5 + 1.05 = <b>21.55</b> (rows 5–8).</p>
+<p>Next residuals Y − F₂ = −3.75, −1.75, 0.25, −0.55, −1.55, 0.45, 2.45, 4.45. MSE falls 30 → 11.25 → 5.74.</p>
+<p>Row 4 (y = 16) moved from 15.5 to 16.55, so its error grew from 0.5 to 0.55. A shared leaf correction need not help <b>every</b> row.</p></div>
+<div class="box trap"><b>Traps:</b> F₂ = F₁ + 0.5T₂, <b>not</b> 18 + 0.5T₂ (don't discard Tree 1). The tree's leaf (−5) is a <b>correction</b>, not the new prediction. Tree 3 uses Y − F₂ as its target, not the original Y. Order each round: residuals → fit tree → add scaled correction.</div>
+
+<h3>Why "gradient"? (Residual = negative gradient)</h3>
+<div class="box deriv">
+For one row with $L=\tfrac12(y-F)^2$:
+$$\frac{\partial L}{\partial F}=\tfrac12\cdot2(y-F)(-1)=F-y\;\Rightarrow\;-\frac{\partial L}{\partial F}=y-F=\text{residual}$$
+So fitting a tree to the residuals and adding it = <b>gradient descent in function space</b>. Ordinary GD changes the parameters (θ ← θ − α∇L); boosting adds a new <b>function</b> (tree) in the negative-gradient direction.</div>
+
+<h3>Gradient Boosting for binary classification (BCE loss)</h3>
+<ul>
+<li>F stores a <b>log-odds score</b>; the probability is $p=\sigma(F)=\dfrac{1}{1+e^{-F}}$.</li>
+<li><b>Start:</b> $F_0=\ln\dfrac{N_1}{N_0}$ (log-odds of class counts). E.g. 2 pass and 2 fail → F₀ = ln 1 = 0 → p = 0.5. A score of 0 does not mean a 0% chance.</li>
+<li><b>Pseudo-residual:</b> $r=y-p$. It can be negative because it is a direction, not a probability.</li>
+<li>Fit a <b>regression tree</b> (even for classification) to r to find the groups (leaves).</li>
+<li><b>Leaf value (Newton step):</b> $$\gamma_j=\frac{\sum_{i\in R_j} r_i}{\sum_{i\in R_j} p_i(1-p_i)}$$ (use the <b>current</b> probabilities, not the leaf mean).</li>
+<li>Update: $F_m = F_{m-1}+\alpha\gamma_j$, then p = σ(F). Predict class 1 if p &gt; 0.5.</li>
+</ul>
+<div class="box deriv"><b>Derivation of y − p:</b> $L=-[y\ln p+(1-y)\ln(1-p)]$, $\frac{\partial L}{\partial p}=-\frac{y}{p}+\frac{1-y}{1-p}$, $\frac{\partial p}{\partial F}=p(1-p)$.<br>
+$\frac{\partial L}{\partial F}=-y(1-p)+(1-y)p=p-y$ ⇒ negative gradient $=y-p$. The factor $p(1-p)$ is the second derivative (curvature), which gives the Newton-step denominator.</div>
+<div class="box example"><b>Worked example</b> (α = 0.5). Hours X = 1, 2, 3, 4; y = 0, 0, 1, 1.
+<p>F₀ = ln(2/2) = 0 → p⁽⁰⁾ = 0.5 → r⁽⁰⁾ = −0.5, −0.5, +0.5, +0.5.</p>
+<p>Stump X ≤ 2.5. Each row contributes p(1 − p) = 0.25.<br>
+Left γ₁ = (−0.5−0.5)/(0.25+0.25) = <b>−2</b>; right γ₂ = 1/0.5 = <b>+2</b>. (Using the leaf mean −0.5 is a mistake.)</p>
+<p>F₁ = 0 + 0.5(−2) = <b>−1</b> (left), 0 + 0.5(2) = <b>+1</b> (right).<br>
+p⁽¹⁾ = σ(−1) = <b>0.269</b>, σ(1) = <b>0.731</b> → r⁽¹⁾ = −0.269, +0.269 (smaller than before).</p>
+<p>The next round uses the new probabilities 0.269 and 0.731 in the denominator, not 0.5.</p></div>
+
+<table>
+<tr><th></th><th>Regression (MSE)</th><th>Binary classification (BCE)</th></tr>
+<tr><td>F stores</td><td>The predicted number</td><td>Log-odds score</td></tr>
+<tr><td>F₀</td><td>Mean of y</td><td>ln(N₁/N₀)</td></tr>
+<tr><td>Target for the next tree</td><td>y − F</td><td>y − p</td></tr>
+<tr><td>Tree type</td><td>Regression tree</td><td>Regression tree</td></tr>
+<tr><td>Leaf value</td><td>Mean residual</td><td>Σr / Σp(1−p) (Newton)</td></tr>
+<tr><td>Final output</td><td>F directly</td><td>σ(F), then threshold at 0.5</td></tr>
+</table>
+
+<h3>Bagging vs Boosting</h3>
+<table>
+<tr><th></th><th>Bagging / Random Forest</th><th>Boosting</th></tr>
+<tr><td>Training</td><td>Parallel, independent</td><td><b>Sequential</b>; each tree depends on the previous ones</td></tr>
+<tr><td>Base learners</td><td>Deep trees (low bias, high variance)</td><td>Shallow trees / stumps (weak learners)</td></tr>
+<tr><td>Each model learns</td><td>The original target (on a bootstrap sample)</td><td>The residuals (errors) of the current model</td></tr>
+<tr><td>Combining</td><td>Vote / average</td><td>Weighted <b>sum</b> (F₀ + αΣT)</td></tr>
+<tr><td>Mainly reduces</td><td><b>Variance</b></td><td><b>Bias</b> (and can overfit if run too long)</td></tr>
+</table>
+<div class="box summary"><b>Remember:</b> start with a constant → compute residuals (negative gradient) → fit a small regression tree → add α × correction → repeat. "Don't ask the next tree to solve the whole problem again; ask it to fix what is still wrong."</div>
+</section>
+
+<section class="topic" id="t20">
+<h2><span class="num">20</span>K-Means &amp; K-Means++ Clustering</h2>
+<p class="oneline"><b>In one line:</b> K-Means splits unlabeled points into <b>K groups</b>. It repeatedly assigns each point to its <b>nearest centroid</b> and moves each centroid to the <b>mean</b> of its points, to make the total squared distance (WCSS) small.</p>
+
+<h3>Unsupervised learning (no y column)</h3>
+<table>
+<tr><th>Task</th><th>Goal</th><th>Examples</th></tr>
+<tr><td>Clustering</td><td>Group similar points</td><td>K-Means, DBSCAN, GMM</td></tr>
+<tr><td>Association</td><td>Items bought together</td><td>Apriori, Eclat</td></tr>
+<tr><td>Dimensionality reduction</td><td>Fewer features</td><td>PCA, t-SNE</td></tr>
+<tr><td>Anomaly detection</td><td>Flag unusual points</td><td>Isolation Forest, One-Class SVM, LOF</td></tr>
+</table>
+
+<h3>Key terms &amp; objective</h3>
+<div class="box formula">
+<b>Centroid</b> = coordinate-wise mean: $\mu_k=\dfrac{1}{|C_k|}\sum_{x_i\in C_k}x_i$ (it need not be an actual data point).<br>
+<b>Squared distance:</b> $d^2=(f_1-m_1)^2+(f_2-m_2)^2$<br>
+<b>WCSS (inertia)</b> = within-cluster sum of squares: $$\text{WCSS}=\sum_{k=1}^{K}\sum_{x_i\in C_k}\lVert x_i-\mu_k\rVert^2$$
+K-Means objective: choose clusters $C_1,\dots,C_K$ to <b>minimise WCSS</b>.</div>
+<p><b>Valid clustering rules:</b> no overlap ($C_i\cap C_j=\varnothing$), every point assigned ($\cup C_k = X$), and no empty cluster.<br>
+Finding the exact best partition is <b>NP-hard</b>, so we use an iterative method (Lloyd's), which reaches only a <b>local</b> optimum.</p>
+
+<h3>Lloyd's algorithm (standard K-Means)</h3>
+<ol>
+<li>Choose K and the initial centroids.</li>
+<li><b>Assign:</b> each point goes to its nearest centroid (centres fixed).</li>
+<li><b>Update:</b> each centroid becomes the mean of its assigned points (assignments fixed).</li>
+<li>Repeat until the assignments don't change (<b>converged</b>).</li>
+</ol>
+<p>Each step never increases WCSS. Convergence ≠ the global best: a different start can give a different (worse or better) result.</p>
+
+<div class="box example"><b>Worked dry run</b> (K = 2). P1 (1,1), P2 (2,2), P3 (3,3), P4 (8,1), P5 (9,2), P6 (10,3). Start: μ₁ = P1 = (1,1), μ₂ = P2 = (2,2).
+<table>
+<tr><th>Point</th><th>d² to (1,1)</th><th>d² to (2,2)</th><th>Cluster</th></tr>
+<tr><td>P1</td><td>0</td><td>2</td><td>C1</td></tr>
+<tr><td>P2</td><td>2</td><td>0</td><td>C2</td></tr>
+<tr><td>P3</td><td>8</td><td>2</td><td>C2</td></tr>
+<tr><td>P4</td><td>49</td><td>37</td><td>C2</td></tr>
+<tr><td>P5</td><td>65</td><td>49</td><td>C2</td></tr>
+<tr><td>P6</td><td>85</td><td>65</td><td>C2</td></tr>
+</table>
+WCSS = 0 + 0 + 2 + 37 + 49 + 65 = <b>153</b>.<br>
+<b>Update:</b> μ₁ = (1,1); μ₂ = ((2+3+8+9+10)/5, (2+3+1+2+3)/5) = <b>(6.4, 2.2)</b> → WCSS = <b>56</b>.<br>
+<b>Reassign:</b> d² to (6.4, 2.2) = 30.6, 19.4, 12.2, 4, 6.8, 13.6 → P2 and P3 move to C1 → {P1, P2, P3}, {P4, P5, P6} (WCSS 34.4).<br>
+<b>Update:</b> μ₁ = (2,2), μ₂ = (9,2) → WCSS = 2 + 0 + 2 + 2 + 0 + 2 = <b>8</b>. Reassigning changes nothing, so it has <b>converged</b>.<br>
+WCSS path: 153 → 56 → 34.4 → 8.</div>
+
+<h3>Choosing K – Elbow method</h3>
+<p>Run for K = 1, 2, 3, …, plot WCSS vs K and pick the "<b>elbow</b>" (a big drop followed by small gains). For the example: K = 1: 81.5, <b>K = 2: 8</b>, K = 3: 5, … K = 6: 0 → elbow at K = 2.</p>
+<div class="box trap">WCSS always decreases as K increases. K = n gives WCSS = 0 (each point is its own cluster), which is useless. So don't just pick the smallest WCSS. The elbow can be unclear.</div>
+
+<h3>Silhouette score (cluster quality)</h3>
+<div class="box formula">
+$a_i$ = <b>cohesion</b>: mean distance from i to the <b>other points in its own cluster</b>.<br>
+$b_i$ = <b>separation</b>: for each other cluster, the mean distance from i to its points; take the <b>smallest</b> of these.
+$$S_i=\frac{b_i-a_i}{\max(a_i,b_i)}\in[-1,1],\qquad S=\frac1n\sum S_i$$
+≈ +1: well clustered. ≈ 0: on the border. &lt; 0: probably in the wrong cluster ($a_i&gt;b_i$). Use <b>point-to-point</b> distances, not centroid distances. Valid for 2 ≤ K ≤ n − 1; a singleton has S = 0.</div>
+<div class="box example">For P2 = (2,2): a = (√2 + √2)/2 = 1.4142; b = (√37 + 7 + √65)/3 = 7.0483 → S = (7.0483 − 1.4142)/7.0483 ≈ <b>0.799</b>.<br>
+Quick ones: (a, b) = (2, 8) → 0.75; (4, 4) → 0; (6, 2) → (2 − 6)/6 = −0.667.</div>
+<table><tr><th></th><th>WCSS</th><th>Silhouette</th></tr>
+<tr><td>Distances</td><td>Point → own centroid, squared</td><td>Point → other points, averaged</td></tr>
+<tr><td>Better</td><td>Lower</td><td>Higher</td></tr>
+<tr><td>Choose K by</td><td>Elbow</td><td>Highest mean score</td></tr></table>
+
+<h3>Drawbacks of K-Means</h3>
+<ol>
+<li>Must <b>choose K</b> beforehand.</li>
+<li><b>Sensitive to initialisation</b> (local optima). E.g. the same data with K = 3 gave WCSS 77.3 vs 12.5 from two different starts.</li>
+<li><b>Outliers</b> pull the mean.</li>
+<li><b>Feature scale</b> matters (Euclidean distance), so scale the features.</li>
+<li>Assumes <b>compact, round (spherical)</b> clusters; it fails on curved or elongated shapes.</li>
+<li>Struggles with <b>unequal sizes or densities</b>.</li>
+<li><b>Hard</b> membership only (no probabilities).</li>
+<li>Many irrelevant features weaken distance.</li>
+</ol>
+<p>Root causes: Euclidean distance → scale and geometry; mean → outliers; local updates → starting position.</p>
+
+<h3>K-Means++ (smarter initialisation)</h3>
+<ol>
+<li>Pick the first centroid <b>uniformly at random</b> from the data (probability 1/n each).</li>
+<li>For each point compute $D(x_i)^2$ = squared distance to the <b>nearest</b> chosen centroid.</li>
+<li>Pick the next centroid with probability $P(x_i)=\dfrac{D(x_i)^2}{\sum_j D(x_j)^2}$ (far points are more likely, but it is still random, not always the farthest).</li>
+<li>Repeat until K centroids are chosen (recompute D after each pick).</li>
+<li>Run standard K-Means.</li>
+</ol>
+<div class="box example">First centroid = P2 (2,2). D² = 2, 0, 2, 37, 49, 65 (sum 155). P(P6) = 65/155 = 0.419. P(P4 or P5 or P6) = 151/155 ≈ <b>97.4%</b>. P6 is the most likely, but not certain.</div>
+<div class="box trap">K-Means++ only fixes <b>initialisation</b>. It does not choose K, and it doesn't fix outliers, shape or scale problems.</div>
+</section>
+
+<section class="topic" id="t21">
+<h2><span class="num">21</span>DBSCAN &amp; Introduction to GMM</h2>
+<p class="oneline"><b>In one line:</b> <b>DBSCAN</b> builds clusters from <b>crowded neighbourhoods</b>: it finds any shape and any number of clusters, and labels isolated points as <b>noise</b>. <b>GMM</b> gives each point a <b>probability</b> of belonging to each cluster (soft clustering).</p>
+
+<h3>Why go beyond K-Means?</h3>
+<p>K-Means (1) needs K in advance, (2) fails on arbitrary shapes such as curves and rings, (3) is pulled by outliers, and (4) forces every outlier into a cluster.<br>
+K-Means asks "Which centre am I closest to?" DBSCAN asks "Am I in a crowded neighbourhood?"</p>
+
+<h3>DBSCAN = Density-Based Spatial Clustering of Applications with Noise</h3>
+<div class="box formula"><b>Two hyperparameters:</b><br>
+<b>ε (eps):</b> neighbourhood radius. $N_\varepsilon(p)$ = all points with $d(p,q)\le\varepsilon$ (<b>including p itself</b>).<br>
+<b>MinPts:</b> minimum number of points within ε (counting the point itself) for a region to be "dense".</div>
+<table>
+<tr><th>Parameter</th><th>Too small</th><th>Too large</th></tr>
+<tr><td>ε</td><td>Most points become noise</td><td>Clusters merge into one; outliers get absorbed</td></tr>
+<tr><td>MinPts</td><td>Tiny noise clumps become clusters</td><td>Real moderate-density clusters become noise</td></tr>
+</table>
+
+<h3>Three point types</h3>
+<table>
+<tr><th>Type</th><th>Points in own ε-circle</th><th>Inside a core's circle?</th><th>Label</th><th>Can expand the cluster?</th></tr>
+<tr><td><b>Core</b></td><td>≥ MinPts</td><td>–</td><td>0, 1, 2, …</td><td><b>Yes</b></td></tr>
+<tr><td><b>Border</b></td><td>&lt; MinPts</td><td>Yes (at least one)</td><td>Same as that core</td><td>No</td></tr>
+<tr><td><b>Noise</b></td><td>&lt; MinPts</td><td>No</td><td><b>−1</b> (sklearn)</td><td>No</td></tr>
+</table>
+<div class="box trap"><b>Always count the point itself!</b> With MinPts = 4, a point with 3 other neighbours has 3 + 1 = 4 → <b>Core</b>. "Fewer than MinPts ⇒ noise" is <b>False</b>: the point may be a border point.</div>
+
+<h3>Algorithm</h3>
+<ol>
+<li>Pick an unvisited point and mark it visited. Find $N_\varepsilon(p)$.</li>
+<li>If $|N_\varepsilon(p)|$ &lt; MinPts → mark it <b>noise for now</b> (it may later be rescued as a border point).</li>
+<li>If ≥ MinPts → it is <b>core</b>: start a new cluster and add all its neighbours.</li>
+<li><b>Expand:</b> for each neighbour that is also core, add <i>its</i> neighbours too. Non-core neighbours stay as border points (no expansion through them).</li>
+<li>When no more points can be added, move to the next unvisited point. Stop when all are visited. Points still unclustered stay noise (−1).</li>
+</ol>
+
+<div class="box example"><b>Worked example</b> (ε = 1.5, MinPts = 3). Points A(1,1), B(2,1), C(1,2), D(3,1), E(4,1), F(5,4), G(7,4), H(8,4), I(7,5), J(9,4), K(8,1).<br>
+On this grid, neighbours are 1 step apart (d = 1) or 1 diagonal step apart (d = √2 ≈ 1.41). A distance of 2 or more is not a neighbour.
+<table>
+<tr><th>Point</th><th>N₁.₅</th><th>Count</th><th>Type</th></tr>
+<tr><td>A</td><td>{A, B, C}</td><td>3</td><td>Core → start Cluster 0</td></tr>
+<tr><td>B</td><td>{A, B, C, D}</td><td>4</td><td>Core (adds D)</td></tr>
+<tr><td>C</td><td>{A, B, C}</td><td>3</td><td>Core</td></tr>
+<tr><td>D</td><td>{B, D, E}</td><td>3</td><td>Core (adds E)</td></tr>
+<tr><td>E</td><td>{D, E}</td><td>2</td><td>Border of Cluster 0</td></tr>
+<tr><td>F</td><td>{F}</td><td>1</td><td><b>Noise</b></td></tr>
+<tr><td>G</td><td>{G, H, I}</td><td>3</td><td>Core → start Cluster 1</td></tr>
+<tr><td>H</td><td>{G, H, I, J}</td><td>4</td><td>Core (adds J)</td></tr>
+<tr><td>I</td><td>{G, H, I}</td><td>3</td><td>Core</td></tr>
+<tr><td>J</td><td>{H, J}</td><td>2</td><td>Border of Cluster 1</td></tr>
+<tr><td>K</td><td>{K}</td><td>1</td><td><b>Noise</b></td></tr>
+</table>
+<b>Result:</b> Cluster 0 = {A, B, C, D, E} (border E), Cluster 1 = {G, H, I, J} (border J), Noise = {F, K}. If E were visited first, it would be marked noise temporarily and later rescued by D, giving the same final result.</div>
+
+<h3>Density reachability (theory)</h3>
+<ul>
+<li><b>Directly density-reachable:</b> q is within ε of p <b>and p is core</b>. This is <b>asymmetric</b>: E is reachable from D, but D is not reachable from E (E isn't core).</li>
+<li><b>Density-reachable:</b> there is a chain p → p₂ → … → q of direct hops (all intermediate points are core). Also asymmetric.</li>
+<li><b>Density-connected:</b> p and q are both density-reachable from some core point O. This is <b>symmetric</b>, even between two border points.</li>
+</ul>
+<p>That is how A and E end up in the same cluster even though d(A, E) = 3 &gt; ε (chain A → B → D → E).</p>
+
+<h3>Pros / cons of DBSCAN</h3>
+<table><tr><th>✓ Advantages</th><th>✗ Disadvantages</th></tr>
+<tr><td>Robust to outliers (marks them noise)<br>No need to give K<br>Finds arbitrary shapes<br>Only 2 hyperparameters</td>
+<td>Sensitive to ε and MinPts<br>Struggles with <b>varying densities</b> (one global ε)<br><b>Can't predict</b> clusters for new points</td></tr></table>
+
+<h3>K-Means vs DBSCAN vs GMM</h3>
+<table>
+<tr><th></th><th>K-Means</th><th>DBSCAN</th><th>GMM</th></tr>
+<tr><td>Idea</td><td>Nearest centroid</td><td>Density</td><td>Mixture of Gaussians</td></tr>
+<tr><td>Number of clusters</td><td>Must give K</td><td>Automatic</td><td>Must give K</td></tr>
+<tr><td>Shape</td><td>Spherical</td><td>Arbitrary</td><td>Elliptical</td></tr>
+<tr><td>Outliers</td><td>Forced into clusters</td><td>Noise (−1)</td><td>Low probability</td></tr>
+<tr><td>Membership</td><td>Hard</td><td>Hard (or noise)</td><td><b>Soft</b> (probabilities)</td></tr>
+<tr><td>Predict new points?</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>Hyperparameters</td><td>K</td><td>ε, MinPts</td><td>K</td></tr>
+</table>
+
+<h3>GMM – soft clustering (concept only)</h3>
+<ul>
+<li><b>Hard clustering</b> (K-Means, DBSCAN): each point is 100% in one cluster.</li>
+<li><b>Soft clustering</b>: each point gets membership <b>probabilities</b> that sum to 100%. E.g. a shopper who is 60% Budget and 40% Premium, or an "AI in medicine" article that is part Technology and part Healthcare.</li>
+<li>A <b>GMM</b> models the data as a <b>mixture of several Gaussian (bell-curve) distributions</b>, each with its own mean (centre) and spread (covariance).</li>
+<li>A point's membership is found by comparing the height of each cluster's curve at that point: under a peak → about 98% that cluster; in an overlap → split (e.g. 32% A, 68% B).</li>
+<li>The parameters are learnt by the <b>EM (Expectation-Maximisation)</b> algorithm (beyond the syllabus).</li>
+</ul>
+<div class="box example"><b>Which method?</b> GPS pickups along winding roads with glitches → <b>DBSCAN</b>. Users who like both sci-fi and documentaries, needing a % per group → <b>GMM</b>. Clean data, 5 round groups, must label new points → <b>K-Means</b>.</div>
+</section>
+<section class="extra" id="formulas"><h2><span class="num">★</span>Formula Sheet (last-minute revision)</h2><p>Every key formula in one place. Click "notes →" to jump to the full explanation.</p><table class="fs"><tbody><tr><td class="grp" colspan="2">Data preprocessing <a href="#t1">(notes →)</a></td></tr>
+<tr><td>Min-Max scaling</td><td>$\dfrac{X-X_{min}}{X_{max}-X_{min}}$ → [0, 1] (outlier-sensitive)</td></tr>
+<tr><td>Z-score (standardisation)</td><td>$Z=\dfrac{X-\mu}{\sigma}$ → mean 0, std 1</td></tr>
+<tr><td>Robust scaling</td><td>$\dfrac{X-\text{Median}}{Q_3-Q_1}$ (outlier-proof)</td></tr>
+<tr><td class="grp" colspan="2">Loss & linear regression <a href="#t3">(notes →)</a></td></tr>
+<tr><td>MSE loss</td><td>$\frac1n\sum(y_i-\hat y_i)^2$</td></tr>
+<tr><td>SLR slope (OLS)</td><td>$m=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$</td></tr>
+<tr><td>SLR intercept</td><td>$c=\bar y-m\bar x$</td></tr>
+<tr><td>Normal equation (MLR)</td><td>$X^\top X\beta=X^\top y\;\Rightarrow\;\beta=(X^\top X)^{-1}X^\top y$ (needs independent columns)</td></tr>
+<tr><td>Matrix identities</td><td>$\nabla_\beta(\beta^\top a)=a,\ \ \nabla_\beta(\beta^\top A\beta)=2A\beta$ ($A$ symmetric), $(AB)^\top=B^\top A^\top$</td></tr>
+<tr><td>Polynomial regression</td><td>$y=\beta_0+\beta_1x+\beta_2x^2+\dots$ (still linear in β, solved by OLS)</td></tr>
+<tr><td class="grp" colspan="2">Gradient descent <a href="#t5">(notes →)</a></td></tr>
+<tr><td>GD update</td><td>$\theta:=\theta-\alpha\nabla L(\theta)$</td></tr>
+<tr><td>BGD for MSE</td><td>$\nabla L=\frac{2}{m}X^\top(X\theta-y)$, so $\theta:=\theta-\alpha\frac{2}{m}X^\top(X\theta-y)$</td></tr>
+<tr><td>Updates per epoch</td><td>BGD: 1 · SGD: $m$ · Mini-batch: $\lceil m/b\rceil$</td></tr>
+<tr><td>SGD gradient (one row, $J_i=\frac12e_i^2$)</td><td>$\partial J_i/\partial\theta_0=e_i,\ \ \partial J_i/\partial\theta_1=e_ix_i$, where $e_i=\hat y_i-y_i$</td></tr>
+<tr><td class="grp" colspan="2">Regression metrics <a href="#t7">(notes →)</a></td></tr>
+<tr><td>MAE / MSE / RMSE</td><td>$\frac1n\sum|e_i|$ · $\frac1n\sum e_i^2$ · $\sqrt{MSE}$</td></tr>
+<tr><td>MAPE</td><td>$\frac{100}{n}\sum\left|\frac{e_i}{y_i}\right|$ (undefined if $y_i=0$)</td></tr>
+<tr><td>R²</td><td>$1-\dfrac{RSS}{TSS}$, $RSS=\sum(y_i-\hat y_i)^2$, $TSS=\sum(y_i-\bar y)^2$</td></tr>
+<tr><td>Adjusted R²</td><td>$1-(1-R^2)\dfrac{n-1}{n-p-1}$</td></tr>
+<tr><td class="grp" colspan="2">Classification metrics <a href="#t7">(notes →)</a></td></tr>
+<tr><td>Precision / Recall</td><td>$\dfrac{TP}{TP+FP}$ · $\dfrac{TP}{TP+FN}$</td></tr>
+<tr><td>F1</td><td>$\dfrac{2PR}{P+R}=\dfrac{2TP}{2TP+FP+FN}$</td></tr>
+<tr><td>Averaging</td><td>Macro = plain mean over classes · Weighted = weighted by support · Micro = pool TP/FP/FN (= accuracy for single-label multiclass)</td></tr>
+<tr><td class="grp" colspan="2">Bias–variance & feature selection <a href="#t9">(notes →)</a></td></tr>
+<tr><td>Decomposition</td><td>$MSE=\text{Bias}^2+\text{Variance}+\sigma^2$</td></tr>
+<tr><td>Bias, Variance</td><td>Bias $=E[\hat f]-f$ &nbsp;|&nbsp; Variance $=E[(\hat f-E[\hat f])^2]$</td></tr>
+<tr><td>Pearson r</td><td>$\dfrac{\sum(x-\bar x)(y-\bar y)}{\sqrt{\sum(x-\bar x)^2\sum(y-\bar y)^2}}$</td></tr>
+<tr><td>Search cost</td><td>Exhaustive: $2^p-1$ (exponential) · Backward elimination: $\frac{p(p+1)}{2}$ models (forward is also about quadratic)</td></tr>
+<tr><td class="grp" colspan="2">PCA <a href="#t11">(notes →)</a></td></tr>
+<tr><td>Covariance matrix</td><td>$S=\dfrac{1}{n-1}X_c^\top X_c$ (centre first)</td></tr>
+<tr><td>Eigen equation</td><td>$Sv=\lambda v$; PCs = eigenvectors sorted by λ</td></tr>
+<tr><td>Explained variance ratio</td><td>$EVR_j=\dfrac{\lambda_j}{\sum\lambda}$; total variance $=\text{trace}(S)$</td></tr>
+<tr><td>Projection score</td><td>$z=u^\top x_c$ ($\|u\|=1$)</td></tr>
+<tr><td class="grp" colspan="2">Regularisation <a href="#t12">(notes →)</a></td></tr>
+<tr><td>Ridge loss</td><td>$\sum(y_i-\hat y_i)^2+\lambda\sum w_j^2$</td></tr>
+<tr><td>Ridge slope (1 feature)</td><td>$m=\dfrac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2+\lambda}$; matrix: $(X^\top X+\lambda I)^{-1}X^\top y$</td></tr>
+<tr><td>Lasso loss</td><td>$\sum(y_i-\hat y_i)^2+\lambda\sum|w_j|$</td></tr>
+<tr><td>Lasso slope (m > 0)</td><td>$m=\dfrac{N-\lambda/2}{D}$ (worksheet: $\frac{N-\lambda}{D}$); becomes exactly 0 once λ is large enough</td></tr>
+<tr><td class="grp" colspan="2">Time series <a href="#t13">(notes →)</a></td></tr>
+<tr><td>Differencing</td><td>$\Delta Y_t=Y_t-Y_{t-1}$ (removes trend)</td></tr>
+<tr><td>AR(p)</td><td>$y_t=c+\phi_1y_{t-1}+\dots+\phi_py_{t-p}+\varepsilon_t$ (choose p with PACF)</td></tr>
+<tr><td>MA(q)</td><td>$y_t=c+\varepsilon_t+\theta_1\varepsilon_{t-1}+\dots+\theta_q\varepsilon_{t-q}$ (choose q with ACF)</td></tr>
+<tr><td>ACF at lag k</td><td>$\rho_k=\dfrac{\sum_{t=k+1}^{N}(y_t-\bar y)(y_{t-k}-\bar y)}{\sum(y_t-\bar y)^2}$</td></tr>
+<tr><td class="grp" colspan="2">MLE & logistic regression <a href="#t14">(notes →)</a></td></tr>
+<tr><td>Sigmoid</td><td>$\sigma(z)=\dfrac{1}{1+e^{-z}}$, $\ \sigma'(z)=\sigma(z)(1-\sigma(z))$</td></tr>
+<tr><td>Odds / logit</td><td>$\text{odds}=\frac{p}{1-p}$, $\ \log\frac{p}{1-p}=\beta^\top x$</td></tr>
+<tr><td>Bernoulli likelihood</td><td>$L(\beta)=\prod\hat p_i^{y_i}(1-\hat p_i)^{1-y_i}$; coin MLE: $\hat p=k/n$</td></tr>
+<tr><td>BCE loss</td><td>$-\frac1n\sum[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)]$</td></tr>
+<tr><td>Gradient</td><td>$\dfrac{\partial L_i}{\partial\beta_j}=(\hat p_i-y_i)x_{ij}$, $\ \nabla J=\frac1nX^\top(\hat p-y)$</td></tr>
+<tr><td>Softmax / CE</td><td>$\hat p_k=\dfrac{e^{z_k}}{\sum_j e^{z_j}}$, $\ L=-\log\hat p_{\text{true}}$</td></tr>
+<tr><td class="grp" colspan="2">Decision trees <a href="#t16">(notes →)</a></td></tr>
+<tr><td>Gini</td><td>$G=1-\sum p_k^2$ (max 0.5 for 2 classes)</td></tr>
+<tr><td>Entropy</td><td>$H=-\sum p_k\log_2p_k$ (max 1 for 2 classes)</td></tr>
+<tr><td>Weighted split score (CART)</td><td>$J=\frac{n_L}{n}H(D_L)+\frac{n_R}{n}H(D_R)$ → choose the lowest</td></tr>
+<tr><td>Information gain (ID3)</td><td>$IG=H(D)-\sum_v\frac{|D_v|}{|D|}H(D_v)$ → choose the highest</td></tr>
+<tr><td>Regression tree</td><td>Leaf = mean; score = weighted MSE</td></tr>
+<tr><td>Cost-complexity</td><td>$R(T)+\alpha L(T)$; weakest link $\alpha_{eff}=\dfrac{R_{leaf}-R_{branch}}{\text{leaves}-1}$</td></tr>
+<tr><td class="grp" colspan="2">Ensembles & boosting <a href="#t18">(notes →)</a></td></tr>
+<tr><td>Soft voting</td><td>Average the class probabilities, pick the max</td></tr>
+<tr><td>OOB accuracy</td><td>Correct OOB rows ÷ rows (each row once, only trees that did not see it)</td></tr>
+<tr><td>Gradient boosting</td><td>$F_M=F_0+\alpha\sum_{m=1}^MT_m(x)$</td></tr>
+<tr><td>GB regression</td><td>$F_0=\bar y$, target $r=y-F$, leaf = mean residual</td></tr>
+<tr><td>GB classification</td><td>$F_0=\ln\frac{N_1}{N_0}$, $r=y-p$, $\gamma_j=\dfrac{\sum r_i}{\sum p_i(1-p_i)}$, $p=\sigma(F)$</td></tr>
+<tr><td class="grp" colspan="2">Clustering <a href="#t20">(notes →)</a></td></tr>
+<tr><td>Centroid</td><td>$\mu_k=\frac{1}{|C_k|}\sum_{x\in C_k}x$</td></tr>
+<tr><td>WCSS (inertia)</td><td>$\sum_k\sum_{x_i\in C_k}\|x_i-\mu_k\|^2$</td></tr>
+<tr><td>Silhouette</td><td>$S_i=\dfrac{b_i-a_i}{\max(a_i,b_i)}\in[-1,1]$</td></tr>
+<tr><td>K-Means++</td><td>$P(x_i)=\dfrac{D(x_i)^2}{\sum_jD(x_j)^2}$</td></tr>
+<tr><td>DBSCAN core</td><td>$|N_\varepsilon(p)|\ge\text{MinPts}$ (count p itself)</td></tr></tbody></table></section><section class="extra" id="derivs"><h2><span class="num">✓</span>Must-know Derivations Checklist</h2><p>The paper has 3 derivations (attempt 2, 5 marks each). Practise writing each one from memory, then tick it off.</p><ul class="check"><li><a href="#t3">Topic 3</a> · OLS: derive $c=\bar y-m\bar x$ and $m=\frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2}$ (set ∂E/∂c = 0 and ∂E/∂m = 0)</li><li><a href="#t4">Topic 4</a> · Normal equation $\beta=(X^\top X)^{-1}X^\top y$ (expand $(y-X\beta)^\top(y-X\beta)$, use the matrix identities)</li><li><a href="#t5">Topic 5</a> · BGD gradient $\nabla L=\frac2mX^\top(X\theta-y)$ and the update rule</li><li><a href="#t8">Topic 8</a> · Why perfect multicollinearity makes $X^\top X$ singular (det = 0, no inverse)</li><li><a href="#t9">Topic 9</a> · Bias–variance decomposition $MSE=\text{Bias}^2+\text{Var}+\sigma^2$</li><li><a href="#t12">Topic 12</a> · Ridge slope $m=\frac{N}{D+\lambda}$ and the Lasso slope $\frac{N-\lambda/2}{D}$ with the shrink-to-zero argument</li><li><a href="#t14">Topic 14</a> · MLE for a coin ($\hat p=k/n$) and BCE from the Bernoulli likelihood</li><li><a href="#t15">Topic 15</a> · Sigmoid derivative $\sigma(1-\sigma)$ and the logistic gradient $(\hat p-y)x$</li><li><a href="#t16">Topic 16</a> · The leaf mean minimises MSE in a regression tree</li><li><a href="#t19">Topic 19</a> · Residual = negative gradient of ½(y−F)²; BCE pseudo-residual $y-p$</li></ul></section>
+</div></main>
+
+<script>
+(function(){
+ var side=document.getElementById('side'),menu=document.getElementById('menu');
+ menu.addEventListener('click',function(){side.classList.toggle('open');});
+ side.addEventListener('click',function(e){if(e.target.closest('a')&&window.innerWidth<=900)side.classList.remove('open');});
+ var links=[].slice.call(side.querySelectorAll('a[href^="#"]'));
+ var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+ function spy(){var y=window.scrollY+120,cur=0;
+  secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+  links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  var act=links[cur];if(act&&window.innerWidth>900){var r=act.getBoundingClientRect(),sr=side.getBoundingClientRect();
+   if(r.top<sr.top+40||r.bottom>sr.bottom-40)side.scrollTop+=r.top-sr.top-sr.height/2;}}
+ var t;window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(spy,60);});spy();
+})();
+</script>
+
+</body>
+</html>
